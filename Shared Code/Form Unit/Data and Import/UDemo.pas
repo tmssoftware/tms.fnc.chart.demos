@@ -25,7 +25,8 @@ uses
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.JSON, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.ListBox, FMX.Memo, FMX.ScrollBox,
-  {$IF CompilerVersion >= 34}FMX.Memo.Types,{$IFEND} FMX.Controls.Presentation, Data.DB, Datasnap.DBClient, MidasLib,
+  {$IF CompilerVersion >= 34}FMX.Memo.Types,{$ENDIF} FMX.Controls.Presentation, Data.DB, Datasnap.DBClient,
+  {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} // iOS and Android link midas statically; macOS deploys libmidas.dylib
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCChart, UChartDemoChrome;
   {$ENDIF}

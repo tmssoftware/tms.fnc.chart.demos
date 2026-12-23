@@ -166,15 +166,13 @@ const
 
 { the folder the demo saves its files in: a folder of its own in the temporary folder (System.IOUtils: FMX has a
   TPath of its own) }
+{$IFNDEF WEBLIB}
 function ExportFolder: string;
 begin
-  {$IFDEF WEBLIB}
-  Result := '';
-  {$ELSE}
   Result := System.IOUtils.TPath.Combine(System.IOUtils.TPath.GetTempPath, 'TMS FNC Chart Export demo');
   ForceDirectories(Result);
-  {$ENDIF}
 end;
+{$ENDIF}
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
