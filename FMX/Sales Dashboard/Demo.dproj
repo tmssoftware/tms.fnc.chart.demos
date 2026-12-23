@@ -101,6 +101,7 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="..\..\Shared Code\Chrome\UChartDemoChrome.pas"/>
         <DCCReference Include="..\..\Shared Code\Form Unit\Sales Dashboard\UDemo.pas">
             <Form>Form1</Form>
             <FormType>fmx</FormType>

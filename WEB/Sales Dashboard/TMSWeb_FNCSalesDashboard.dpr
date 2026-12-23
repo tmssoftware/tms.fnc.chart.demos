@@ -2,6 +2,7 @@ program TMSWeb_FNCSalesDashboard;
 
 uses
   WEBLib.Forms,
+  UChartDemoChrome in '..\..\Shared Code\Chrome\UChartDemoChrome.pas',
   UDemo in '..\..\Shared Code\Form Unit\Sales Dashboard\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}

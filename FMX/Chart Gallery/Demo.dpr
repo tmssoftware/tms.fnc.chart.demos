@@ -3,6 +3,7 @@ program Demo;
 uses
   System.StartUpCopy,
   FMX.Forms,
+  UChartDemoChrome in '..\..\Shared Code\Chrome\UChartDemoChrome.pas',
   UDemo in '..\..\Shared Code\Form Unit\Chart Gallery\UDemo.pas' {Form1};
 
 {$R *.res}

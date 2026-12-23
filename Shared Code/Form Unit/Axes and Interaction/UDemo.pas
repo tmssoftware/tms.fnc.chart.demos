@@ -150,6 +150,7 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  OrderTabs(Self);
   AddWeeks;
   ApplySettings;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);

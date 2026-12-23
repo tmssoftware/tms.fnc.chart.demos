@@ -176,6 +176,7 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  OrderTabs(Self);
   {$IFDEF WEBLIB}
   // a WEB chart saves a PNG as a download; the export window, SVG and the clipboard are not on WEB
   ExportWindowButton.Visible := False;

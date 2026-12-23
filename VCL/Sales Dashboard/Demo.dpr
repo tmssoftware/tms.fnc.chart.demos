@@ -2,6 +2,7 @@ program Demo;
 
 uses
   Vcl.Forms,
+  UChartDemoChrome in '..\..\Shared Code\Chrome\UChartDemoChrome.pas',
   UDemo in '..\..\Shared Code\Form Unit\Sales Dashboard\UDemo.pas' {Form1};
 
 {$R *.res}
