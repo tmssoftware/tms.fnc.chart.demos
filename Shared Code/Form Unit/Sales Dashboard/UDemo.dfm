@@ -183,8 +183,7 @@ object Form1: TForm1
         Style = csDropDownList
         Items.Strings = (
           'Revenue per month'
-          'Orders per quarter'
-          'Revenue by channel')
+          'Orders per quarter')
         ItemIndex = 0
         TabOrder = 0
         OnChange = AskChartComboChange

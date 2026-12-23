@@ -9,9 +9,9 @@ unit UDemo;
   TTMSFNCThemeManager themes the charts in Fluent Light or Fluent Dark; the panels and labels are the framework's
   own controls, colored from the theme whenever it changes.
 
-  Ask about the data (FMX and VCL; a WEB application runs no AI): a TTMSFNCChartAI per chart explains the trend of
-  the first series the legend shows and suggests the chart type that fits the data, which waits for Accept or Skip
-  and can be undone. The chart computes the figures from its own values, so this works without an AI service: the
+  Ask about the data (FMX and VCL; a WEB application runs no AI): a TTMSFNCChartAI per chart with a trend (the revenue
+  and the orders) explains the trend of the first series the legend shows and suggests the chart type that fits the
+  data, which waits for Accept or Skip and can be undone. The chart computes the figures from its own values, so this works without an AI service: the
   demo has no service, no key and no model. }
 
 interface
@@ -84,8 +84,8 @@ type
     procedure UndoButtonClick(Sender: TObject);
   private
     {$IFNDEF WEBLIB}
-    FCompanions: array[0..2] of TTMSFNCChartAI;
-    FApplied: array[0..2] of Integer;
+    FCompanions: array[0..1] of TTMSFNCChartAI;
+    FApplied: array[0..1] of Integer;
     procedure CreateCompanions;
     function Companion: TTMSFNCChartAI;
     procedure CompanionStatusChanged(Sender: TObject);
@@ -250,15 +250,14 @@ end;
 { ask about the data }
 
 {$IFNDEF WEBLIB}
-{ one companion per chart, in the order of the chart picker: each keeps the chart types it can undo }
+{ one companion per chart of the picker, in its order: each keeps the chart types it can undo }
 procedure TForm1.CreateCompanions;
 var
-  charts: array[0..2] of TTMSFNCChart;
+  charts: array[0..1] of TTMSFNCChart;
   I: Integer;
 begin
   charts[0] := RevenueChart;
   charts[1] := OrdersChart;
-  charts[2] := ChannelChart;
   for I := 0 to High(FCompanions) do
   begin
     FCompanions[I] := TTMSFNCChartAI.Create(Self);

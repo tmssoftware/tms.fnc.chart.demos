@@ -158,8 +158,7 @@ object Form1: TForm1
         Size.PlatformDefault = False
         Items.Strings = (
           'Revenue per month'
-          'Orders per quarter'
-          'Revenue by channel')
+          'Orders per quarter')
         ItemIndex = 0
         TabOrder = 1
         OnChange = AskChartComboChange
