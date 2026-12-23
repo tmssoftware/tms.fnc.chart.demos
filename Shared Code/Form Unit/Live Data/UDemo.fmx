@@ -72,7 +72,7 @@ object Form1: TForm1
         Size.PlatformDefault = False
         TextSettings.VertAlign = Center
         StyledSettings = [Family, Size, Style]
-        Text = 'A machine monitor fed by a timer: two linked charts keep the latest readings, pause while the pointer is over them and share one tooltip.'
+        Text = 'A machine monitor fed by a timer: two linked charts keep the latest readings and share one tooltip.'
         TabOrder = 1
         WordWrap = False
       end

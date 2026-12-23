@@ -109,8 +109,9 @@ implementation
 const
   { the share of the width of the charts that the column of the orders and the channels takes }
   CSideShare = 0.36;
-  { the donut takes this part of the width and of the height of its chart; its hole this part of the donut }
-  CDonutWidth = 0.45;
+  { the donut takes this part of the width (the rest is for its legend) and of the height of its chart; its hole
+    this part of the donut }
+  CDonutWidth = 0.38;
   CDonutHeight = 0.66;
   CDonutHole = 0.6;
   { the area of the first region lets the grid and the other regions show through (the opacity of a fill is a

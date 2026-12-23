@@ -76,7 +76,7 @@ object Form1: TForm1
         Top = 34
         Width = 936
         Height = 20
-        Caption = 'Every chart type with sample data that suits it: pick a type in the list, point at a value for its tooltip, or open the chart editor to change the chart.'
+        Caption = 'Every chart type with sample data that suits it: pick a type, point at a value, or edit the chart.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -12

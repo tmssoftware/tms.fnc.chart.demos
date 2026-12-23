@@ -76,7 +76,7 @@ object Form1: TForm1
         Top = 34
         Width = 936
         Height = 20
-        Caption = 'A machine monitor fed by a timer: two linked charts keep the latest readings, pause while the pointer is over them and share one tooltip.'
+        Caption = 'A machine monitor fed by a timer: two linked charts keep the latest readings and share one tooltip.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -12
