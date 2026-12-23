@@ -57,6 +57,7 @@ function IsChecked(ACheck: TCheckBox): Boolean;
 procedure SetChecked(ACheck: TCheckBox; AChecked: Boolean);
 procedure ToggleRowCheck(ALabel: TLabel);
 procedure OrderTabs(AForm: TForm);
+procedure LimitFormSize(AForm: TForm);
 procedure ShowThemeChoice(ACombo: TComboBox);
 procedure ApplyThemeChoice(ACombo: TComboBox; AManager: TTMSFNCThemeManager);
 
@@ -288,6 +289,24 @@ procedure OrderTabs(AForm: TForm);
 begin
   {$IFDEF FMX}
   OrderChildren(AForm);
+  {$ENDIF}
+end;
+
+{ the window does not shrink below a share of its design size (CMinSizePercent): the charts, the notes and the buttons of
+  the page keep the room their layout needs; a browser page sizes itself, FMX constraints need Delphi 11 }
+procedure LimitFormSize(AForm: TForm);
+const
+  CMinSizePercent = 90;
+begin
+  {$IFDEF VCL}
+  {$DEFINE DEMOMINSIZE}
+  {$ENDIF}
+  {$IFDEF FMX}{$IF CompilerVersion >= 35}
+  {$DEFINE DEMOMINSIZE}
+  {$IFEND}{$ENDIF}
+  {$IFDEF DEMOMINSIZE}
+  AForm.Constraints.MinWidth := AForm.Width * CMinSizePercent div 100;
+  AForm.Constraints.MinHeight := AForm.Height * CMinSizePercent div 100;
   {$ENDIF}
 end;
 

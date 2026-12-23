@@ -164,6 +164,7 @@ var
   I: Integer;
   start: TDateTime;
 begin
+  LimitFormSize(Self);
   {$IFDEF VCL}
   PlainPanels([Header, HeaderText, SettingsPanel, Content]);
   {$ENDIF}
