@@ -1,0 +1,606 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Axes and Interaction'
+  ClientHeight = 720
+  ClientWidth = 1180
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.Y = 0
+    Size.Height = 72
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 22
+      Margins.Right = 24
+      Margins.Bottom = 22
+      Position.Y = 0
+      Size.Width = 160
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderTexts: TRectangle
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object TitleLabel: TLabel
+        Align = Top
+        Margins.Left = 24
+        Margins.Top = 8
+        Margins.Right = 16
+        Position.Y = 0
+        Size.Height = 36
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Axes and interaction'
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Margins.Left = 24
+        Margins.Right = 16
+        Position.Y = 44
+        Size.Height = 22
+        Size.PlatformDefault = False
+        WordWrap = False
+        Text = 'A year of weekly visitors with a launch spike and two missing weeks. Switch the options on the left; drag on the chart to zoom.'
+      end
+    end
+  end
+  object Settings: TRectangle
+    Align = Left
+    Margins.Left = 16
+    Margins.Top = 16
+    Margins.Bottom = 16
+    Position.Y = 72
+    Size.Width = 280
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object SettingsScroll: TVertScrollBox
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      object AxesCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 0
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Axes'
+      end
+      object RoundRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 44
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object RoundCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object RoundLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Round steps'
+        end
+      end
+      object CompactRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 72
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object CompactCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object CompactLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Short large numbers'
+        end
+      end
+      object CalendarRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 100
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object CalendarCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object CalendarLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Calendar steps on the dates'
+        end
+      end
+      object MinorCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 4
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 128
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'No minor ticks'
+          'Minor ticks'
+          'Minor ticks and grid')
+        ItemIndex = 0
+        OnChange = SettingChange
+      end
+      object LogRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 164
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object LogCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object LogLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Logarithmic values'
+        end
+      end
+      object BreakRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 192
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object BreakCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object BreakLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Leave out 180k to 420k'
+        end
+      end
+      object ReverseXRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 220
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ReverseXCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object ReverseXLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Reverse the dates'
+        end
+      end
+      object ReverseYRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 248
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ReverseYCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object ReverseYLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Reverse the values'
+        end
+      end
+      object HorizontalRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 276
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object HorizontalCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object HorizontalLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Dates down the side'
+        end
+      end
+      object LinesCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 304
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Line'
+      end
+      object ShapeCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 8
+        Position.Y = 352
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Straight'
+          'Smooth'
+          'Smooth, within the values')
+        ItemIndex = 0
+        OnChange = SettingChange
+      end
+      object GapCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 8
+        Position.Y = 388
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Missing weeks: leave a gap'
+          'Missing weeks: count as zero'
+          'Missing weeks: connect')
+        ItemIndex = 0
+        OnChange = SettingChange
+      end
+      object ThresholdRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 424
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ThresholdCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object ThresholdLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Red below the target'
+        end
+      end
+      object ReferenceRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 452
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ReferenceCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object ReferenceLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Target line and typical band'
+        end
+      end
+      object InteractionCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 480
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Interaction'
+      end
+      object ZoomRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 528
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ZoomCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object ZoomLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Zoom and pan'
+        end
+      end
+      object CrosshairRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 556
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object CrosshairCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object CrosshairLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Crosshair'
+        end
+      end
+      object TooltipsRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 584
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object TooltipsCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object TooltipsLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Tooltips'
+        end
+      end
+      object KeyboardRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 612
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object KeyboardCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object KeyboardLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Arrow keys move along the points'
+        end
+      end
+      object ZoomNote: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 640
+        Size.Height = 76
+        Size.PlatformDefault = False
+        TextSettings.VertAlign = Leading
+        WordWrap = True
+        Text = 'Wheel: zoom at the pointer. Drag: zoom into a rectangle. Shift+drag: pan. Double-click or Esc: all weeks again.'
+      end
+      object ResetButton: TButton
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 4
+        Margins.Right = 16
+        Margins.Bottom = 16
+        Position.Y = 720
+        Size.Height = 32
+        Size.PlatformDefault = False
+        OnClick = ResetButtonClick
+        Text = 'Show all weeks'
+      end
+    end
+  end
+  object Content: TRectangle
+    Align = Client
+    Margins.Left = 16
+    Margins.Top = 16
+    Margins.Right = 16
+    Margins.Bottom = 16
+    Position.Y = 72
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object Chart: TTMSFNCChart
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      InteractionOptions.ModernZoomPan = True
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Title.Text = 'Website visitors per week'
+      Title.Subtitle = '2026, with the launch in April'
+      Series = <
+        item
+          AutoXRange = arEnabled
+          AutoYRange = arEnabledZeroBased
+          ChartType = ctLine
+          LegendText = 'Visitors'
+          Stroke.Width = 2
+          Threshold.Enabled = True
+          Threshold.Value = 60000
+          XValues.CalendarUnits = True
+          XValues.MajorUnit = 30
+          XValues.MajorUnitFormat = 'd mmm'
+          XValues.MajorUnitFormatType = vftDateTime
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.CompactNumbers = True
+          YValues.ReferenceLines = <
+            item
+              Kind = crlkBand
+              Value = 80000
+              EndValue = 110000
+              Text = 'Typical week'
+            end
+            item
+              Value = 60000
+              Text = 'Target'
+            end>
+        end>
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 1100
+    Top = 660
+  end
+end

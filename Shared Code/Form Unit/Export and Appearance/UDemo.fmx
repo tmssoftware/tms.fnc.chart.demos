@@ -1,0 +1,612 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Export and Appearance'
+  ClientHeight = 720
+  ClientWidth = 1180
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.Y = 0
+    Size.Height = 72
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 22
+      Margins.Right = 24
+      Margins.Bottom = 22
+      Position.Y = 0
+      Size.Width = 160
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderTexts: TRectangle
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object TitleLabel: TLabel
+        Align = Top
+        Margins.Left = 24
+        Margins.Top = 8
+        Margins.Right = 16
+        Position.Y = 0
+        Size.Height = 36
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Export and appearance'
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Margins.Left = 24
+        Margins.Right = 16
+        Position.Y = 44
+        Size.Height = 22
+        Size.PlatformDefault = False
+        WordWrap = False
+        Text = 'Save or copy the charts, and change the legend, titles, labels and look on the left. Files go to a temporary folder.'
+      end
+    end
+  end
+  object Settings: TRectangle
+    Align = Left
+    Margins.Left = 16
+    Margins.Top = 16
+    Margins.Bottom = 16
+    Position.Y = 72
+    Size.Width = 280
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object SettingsScroll: TVertScrollBox
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      object ExportCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 0
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Export'
+      end
+      object ExportWindowButton: TButton
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 44
+        Size.Height = 32
+        Size.PlatformDefault = False
+        OnClick = ExportWindowButtonClick
+        Text = 'Export window...'
+      end
+      object PNGButton: TButton
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 8
+        Margins.Right = 16
+        Position.Y = 76
+        Size.Height = 32
+        Size.PlatformDefault = False
+        OnClick = PNGButtonClick
+        Text = 'Save as PNG, 800 x 450, 2x sharp'
+      end
+      object SVGButton: TButton
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 8
+        Margins.Right = 16
+        Position.Y = 116
+        Size.Height = 32
+        Size.PlatformDefault = False
+        OnClick = SVGButtonClick
+        Text = 'Save as SVG'
+      end
+      object CopyButton: TButton
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 8
+        Margins.Right = 16
+        Position.Y = 156
+        Size.Height = 32
+        Size.PlatformDefault = False
+        OnClick = CopyButtonClick
+        Text = 'Copy to the clipboard'
+      end
+      object ExportNote: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 196
+        Size.Height = 58
+        Size.PlatformDefault = False
+        TextSettings.VertAlign = Leading
+        WordWrap = True
+        Text = ''
+      end
+      object LegendCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 258
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Legend'
+      end
+      object LegendCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 8
+        Position.Y = 306
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Legend at the top'
+          'Legend at the right'
+          'Legend at the bottom'
+          'Legend at the left'
+          'Legend in the plot')
+        ItemIndex = 0
+        OnChange = SettingChange
+      end
+      object BesideRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 342
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object BesideCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object BesideLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Own room beside the plot'
+        end
+      end
+      object WrapRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 370
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object WrapCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object WrapLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Items in rows'
+        end
+      end
+      object PagingRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 398
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object PagingCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object PagingLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Pages when full'
+        end
+      end
+      object TitlesCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 426
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Titles'
+      end
+      object TitleWrapRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 474
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object TitleWrapCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object TitleWrapLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Wrap a long title'
+        end
+      end
+      object SubtitleRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 502
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object SubtitleCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object SubtitleLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Subtitle'
+        end
+      end
+      object LabelsCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 530
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Labels'
+      end
+      object OverlapCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 578
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Labels: show all'
+          'Labels: move apart'
+          'Labels: hide covered ones')
+        ItemIndex = 1
+        OnChange = SettingChange
+      end
+      object OutsideRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 610
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object OutsideCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object OutsideLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Pie labels outside'
+        end
+      end
+      object PercentRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 638
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object PercentCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object PercentLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Pie percentages'
+        end
+      end
+      object LookCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 666
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Look'
+      end
+      object NotesRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 714
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object NotesCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = SettingChange
+        end
+        object NotesLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Notes on points'
+        end
+      end
+      object ThreeDRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 742
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ThreeDCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = SettingChange
+        end
+        object ThreeDLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = '3D'
+        end
+      end
+      object DataRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 770
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object DataCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = DataCheckChange
+        end
+        object DataLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Data loaded'
+        end
+      end
+      object PlayButton: TButton
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 8
+        Margins.Right = 16
+        Margins.Bottom = 16
+        Position.Y = 798
+        Size.Height = 32
+        Size.PlatformDefault = False
+        OnClick = PlayButtonClick
+        Text = 'Play the animation'
+      end
+    end
+  end
+  object Content: TRectangle
+    Align = Client
+    Margins.Left = 16
+    Margins.Top = 16
+    Margins.Right = 16
+    Margins.Bottom = 16
+    Position.Y = 72
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object ChannelChart: TTMSFNCChart
+      Align = Right
+      Margins.Left = 16
+      Position.Y = 0
+      Size.Width = 340
+      Size.PlatformDefault = False
+      Legend.Visible = False
+      NoDataText = 'No sales loaded'
+      Title.Text = 'Revenue by channel'
+      Title.WordWrap = True
+      Title.Subtitle = 'Thousands'
+      InteractionOptions.ShowTooltips = True
+      Series = <
+        item
+          ChartType = ctPie
+          LegendText = 'Channels'
+          Legend.Visible = True
+          Legend.Position = lpBottomCenter
+          Labels.Format = '%.0f'
+          Labels.Visible = True
+          Labels.PiePosition = lpOutside
+          Labels.PiePercentage = True
+          Pie.InnerSize = 70
+        end>
+    end
+    object RevenueChart: TTMSFNCChart
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      Legend.Position = lpTopCenter
+      Legend.Beside = True
+      Legend.Wrap = True
+      NoDataText = 'No sales loaded'
+      Title.Text = 'Revenue per month of the North, South and West regions, January to December'
+      Title.WordWrap = True
+      Title.Subtitle = 'Thousands'
+      InteractionOptions.ShowTooltips = True
+      Series = <
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'North'
+          Labels.Format = '%.0f'
+          Labels.Visible = True
+          Labels.Overlap = cloMove
+          Markers.Visible = True
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'South'
+          Labels.Format = '%.0f'
+          Labels.Visible = True
+          Labels.Overlap = cloMove
+          Markers.Visible = True
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'West'
+          Labels.Format = '%.0f'
+          Labels.Visible = True
+          Labels.Overlap = cloMove
+          Markers.Visible = True
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          XValues.Positions = []
+          YValues.Positions = []
+        end>
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 1100
+    Top = 660
+  end
+end

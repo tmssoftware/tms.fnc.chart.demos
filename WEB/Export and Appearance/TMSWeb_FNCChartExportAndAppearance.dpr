@@ -1,0 +1,15 @@
+program TMSWeb_FNCChartExportAndAppearance;
+
+uses
+  WEBLib.Forms,
+  UChartDemoChrome in '..\..\Shared Code\Chrome\UChartDemoChrome.pas',
+  UDemo in '..\..\Shared Code\Form Unit\Export and Appearance\UDemo.pas' {Form1: TWebForm} {*.html};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TForm1, Form1);
+  Application.Run;
+end.

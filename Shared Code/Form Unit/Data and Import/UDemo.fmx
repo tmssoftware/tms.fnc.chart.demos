@@ -1,0 +1,317 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Data and Import'
+  ClientHeight = 720
+  ClientWidth = 1180
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.Y = 0
+    Size.Height = 72
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 22
+      Margins.Right = 24
+      Margins.Bottom = 22
+      Position.Y = 0
+      Size.Width = 160
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderTexts: TRectangle
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object TitleLabel: TLabel
+        Align = Top
+        Margins.Left = 24
+        Margins.Top = 8
+        Margins.Right = 16
+        Position.Y = 0
+        Size.Height = 36
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Data and import'
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Margins.Left = 24
+        Margins.Right = 16
+        Position.Y = 44
+        Size.Height = 22
+        Size.PlatformDefault = False
+        WordWrap = False
+        Text = 'The same sales four ways: a dataset with field roles, CSV, JSON or arrays. Pick a source, then change the roles or a row.'
+      end
+    end
+  end
+  object Settings: TRectangle
+    Align = Left
+    Margins.Left = 16
+    Margins.Top = 16
+    Margins.Bottom = 16
+    Position.Y = 72
+    Size.Width = 260
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object SettingsScroll: TVertScrollBox
+      Align = Client
+      Position.Y = 0
+      Size.PlatformDefault = False
+      object SourceCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 0
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Source'
+      end
+      object SourceCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 8
+        Position.Y = 44
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Dataset with field roles'
+          'CSV text'
+          'JSON text'
+          'Arrays')
+        ItemIndex = 0
+        OnChange = SourceComboChange
+      end
+      object SourceNote: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 80
+        Size.Height = 58
+        Size.PlatformDefault = False
+        TextSettings.VertAlign = Leading
+        WordWrap = True
+        Text = ''
+      end
+      object RolesCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 142
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Field roles'
+      end
+      object SeriesFieldLabel: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 190
+        Size.Height = 20
+        Size.PlatformDefault = False
+        WordWrap = False
+        Text = 'One series per'
+      end
+      object SeriesFieldCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 8
+        Position.Y = 214
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Region'
+          'Channel')
+        ItemIndex = 0
+        OnChange = RolesChange
+      end
+      object RevenueRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 250
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object RevenueCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          IsChecked = True
+          OnChange = RolesChange
+        end
+        object RevenueLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Revenue'
+        end
+      end
+      object CostRow: TRectangle
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Position.Y = 278
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object CostCheck: TCheckBox
+          Align = Left
+          Position.Y = 0
+          Size.Width = 24
+          Size.PlatformDefault = False
+          OnChange = RolesChange
+        end
+        object CostLabel: TLabel
+          Align = Client
+          Position.Y = 0
+          Size.PlatformDefault = False
+          WordWrap = False
+          OnClick = CheckLabelClick
+          HitTest = True
+          Text = 'Cost'
+        end
+      end
+      object ChangeRowButton: TButton
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 8
+        Margins.Right = 16
+        Position.Y = 306
+        Size.Height = 32
+        Size.PlatformDefault = False
+        OnClick = ChangeRowButtonClick
+        Text = 'Change a random row'
+      end
+      object KindCaption: TLabel
+        Align = Top
+        Margins.Left = 16
+        Margins.Top = 20
+        Margins.Right = 16
+        Margins.Bottom = 4
+        Position.Y = 346
+        Size.Height = 24
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        WordWrap = False
+        Text = 'Show as'
+      end
+      object KindCombo: TComboBox
+        Align = Top
+        Margins.Left = 16
+        Margins.Right = 16
+        Margins.Bottom = 16
+        Position.Y = 394
+        Size.Height = 28
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Bars'
+          'Stacked bars'
+          'Lines')
+        ItemIndex = 0
+        OnChange = KindComboChange
+      end
+    end
+  end
+  object Content: TRectangle
+    Align = Client
+    Margins.Left = 16
+    Margins.Top = 16
+    Margins.Right = 16
+    Margins.Bottom = 16
+    Position.Y = 72
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object DataMemo: TMemo
+      Align = Bottom
+      Margins.Top = 16
+      Position.Y = 0
+      Size.Height = 170
+      Size.PlatformDefault = False
+      ReadOnly = True
+      TextSettings.WordWrap = False
+    end
+    object Chart: TTMSFNCChart
+      Align = Client
+      Position.Y = 186
+      Size.PlatformDefault = False
+      DataSource = OrdersSource
+      DataOptions.CategoryField = 'Month'
+      DataOptions.ValueFields = 'Revenue'
+      DataOptions.SeriesField = 'Region'
+      DefaultLoadOptions.CSVFirstLine = cflFirstLineLabel
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Legend.Interactive = True
+      Legend.Position = lpTopCenter
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Revenue per month'
+      Title.Subtitle = 'Thousands'
+      Series = <
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctBar
+          LegendText = 'Revenue'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+        end>
+      OnJSONAddSeries = ChartJSONAddSeries
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 1100
+    Top = 660
+  end
+  object Orders: TClientDataSet
+    Left = 1052
+    Top = 660
+  end
+  object OrdersSource: TDataSource
+    DataSet = Orders
+    Left = 1004
+    Top = 660
+  end
+end
