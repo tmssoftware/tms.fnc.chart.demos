@@ -1,0 +1,669 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Sales Dashboard'
+  ClientHeight = 720
+  ClientWidth = 1200
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1200.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 976.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 936.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 936.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Sales Dashboard'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 936.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'The sales of a year in three charts: point at a value, click a legend item to hide its series, or ask the charts about their data.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object SettingsPanel: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 632.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object TryCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Try this'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object TryText: TLabel
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      AutoSize = True
+      TextSettings.VertAlign = Leading
+      StyledSettings = [Family, Size, Style]
+      Text = 'Point at a value to see it in a tooltip. Click a chart, then press the arrow keys, Home and End. Click a legend item to hide or show its series.'
+      TabOrder = 1
+      WordWrap = True
+    end
+    object AskBox: TLayout
+      Align = Client
+      Position.X = 16.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 492.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object AskCaption: TLabel
+        Align = Top
+        Margins.Top = 24.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Ask about the data'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object AskChartCombo: TComboBox
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Revenue per month'
+          'Orders per quarter')
+        ItemIndex = 0
+        TabOrder = 1
+        OnChange = AskChartComboChange
+      end
+      object ExplainButton: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Explain the trend'
+        TextSettings.Trimming = None
+        OnClick = ExplainButtonClick
+      end
+      object SuggestButton: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 136.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Suggest a chart type'
+        TextSettings.Trimming = None
+        OnClick = SuggestButtonClick
+      end
+      object ProposalBox: TLayout
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 176.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        object AcceptButton: TButton
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 110.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Accept'
+          TextSettings.Trimming = None
+          Enabled = False
+          OnClick = AcceptButtonClick
+        end
+        object SkipButton: TButton
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 118.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 110.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Skip'
+          TextSettings.Trimming = None
+          Enabled = False
+          OnClick = SkipButtonClick
+        end
+      end
+      object UndoButton: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Undo'
+        TextSettings.Trimming = None
+        Enabled = False
+        OnClick = UndoButtonClick
+      end
+      object AskNote: TLabel
+        Align = Bottom
+        Position.X = 0.000000000000000000
+        Position.Y = 444.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        AutoSize = True
+        TextSettings.VertAlign = Leading
+        StyledSettings = [Family, Size, Style]
+        Text = 'The chart computes every figure from its data: no AI service, key or model is needed.'
+        TabOrder = 6
+        WordWrap = True
+      end
+      object AnswerLabel: TLabel
+        Align = Top
+        Margins.Top = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 260.000000000000000000
+        Size.Width = 228.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        AutoSize = True
+        TextSettings.VertAlign = Leading
+        StyledSettings = [Family, Size, Style]
+        Text = 'Pick a chart, then let it explain its trend or suggest the chart type that fits its data.'
+        TabOrder = 7
+        WordWrap = True
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 292.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 892.000000000000000000
+    Size.Height = 632.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object SideColumn: TLayout
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Position.X = 552.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 340.000000000000000000
+      Size.Height = 632.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object OrdersChart: TTMSFNCChart
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 340.000000000000000000
+        Size.Height = 300.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Legend.Interactive = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Legend.Position = lpTopRight
+        Legend.Beside = True
+        Title.Text = 'Orders per quarter'
+        Title.Subtitle = '2025 and 2026'
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = '2025'
+            Labels.Format = '%.0n'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.CompactNumbers = True
+            YGrid.Visible = True
+            Points = <
+              item
+                XValue = 0.000000000000000000
+                XValueText = 'Q1'
+                YValue = 5480.000000000000000000
+              end
+              item
+                XValue = 1.000000000000000000
+                XValueText = 'Q2'
+                YValue = 5920.000000000000000000
+              end
+              item
+                XValue = 2.000000000000000000
+                XValueText = 'Q3'
+                YValue = 6110.000000000000000000
+              end
+              item
+                XValue = 3.000000000000000000
+                XValueText = 'Q4'
+                YValue = 7240.000000000000000000
+              end>
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = '2026'
+            Labels.Format = '%.0n'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.CompactNumbers = True
+            XValues.Positions = []
+            YValues.Positions = []
+            Points = <
+              item
+                XValue = 0.000000000000000000
+                XValueText = 'Q1'
+                YValue = 6020.000000000000000000
+              end
+              item
+                XValue = 1.000000000000000000
+                XValueText = 'Q2'
+                YValue = 6650.000000000000000000
+              end
+              item
+                XValue = 2.000000000000000000
+                XValueText = 'Q3'
+                YValue = 6890.000000000000000000
+              end
+              item
+                XValue = 3.000000000000000000
+                XValueText = 'Q4'
+                YValue = 8130.000000000000000000
+              end>
+          end>
+      end
+      object ChannelChart: TTMSFNCChart
+        Align = Client
+        Margins.Top = 16.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 316.000000000000000000
+        Size.Width = 340.000000000000000000
+        Size.Height = 316.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Legend.Visible = False
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Text = 'Revenue by channel'
+        Title.Subtitle = 'Thousand EUR, 2026'
+        Series = <
+          item
+            ChartType = ctPie
+            LegendText = 'Revenue'
+            Labels.Format = #8364' %.0fk'
+            Legend.Visible = True
+            Legend.Position = lpCenterRight
+            Pie.AutoSize = False
+            Pie.Size = 180.000000000000000000
+            Pie.InnerSize = 108.000000000000000000
+            Pie.Position = ppCenterLeft
+            Pie.Margins.Left = 24
+            Points = <
+              item
+                LegendText = 'Web shop'
+                YValue = 3218.000000000000000000
+              end
+              item
+                LegendText = 'Resellers'
+                YValue = 1992.000000000000000000
+              end
+              item
+                LegendText = 'Direct sales'
+                YValue = 1379.000000000000000000
+              end
+              item
+                LegendText = 'Marketplaces'
+                YValue = 1073.000000000000000000
+              end>
+          end>
+      end
+    end
+    object RevenueChart: TTMSFNCChart
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 536.000000000000000000
+      Size.Height = 632.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Legend.Interactive = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Legend.Position = lpTopRight
+      Legend.Beside = True
+      Title.Text = 'Revenue per month'
+      Title.Subtitle = 'Thousand EUR, three regions, 2026'
+      Series = <
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctArea
+          LegendText = 'North'
+          Labels.Format = #8364' %.0fk'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          Stroke.Width = 2
+          YGrid.Visible = True
+          Points = <
+            item
+              XValue = 0.000000000000000000
+              XValueText = 'Jan'
+              YValue = 212.000000000000000000
+            end
+            item
+              XValue = 1.000000000000000000
+              XValueText = 'Feb'
+              YValue = 226.000000000000000000
+            end
+            item
+              XValue = 2.000000000000000000
+              XValueText = 'Mar'
+              YValue = 241.000000000000000000
+            end
+            item
+              XValue = 3.000000000000000000
+              XValueText = 'Apr'
+              YValue = 255.000000000000000000
+            end
+            item
+              XValue = 4.000000000000000000
+              XValueText = 'May'
+              YValue = 270.000000000000000000
+            end
+            item
+              XValue = 5.000000000000000000
+              XValueText = 'Jun'
+              YValue = 289.000000000000000000
+            end
+            item
+              XValue = 6.000000000000000000
+              XValueText = 'Jul'
+              YValue = 301.000000000000000000
+            end
+            item
+              XValue = 7.000000000000000000
+              XValueText = 'Aug'
+              YValue = 283.000000000000000000
+            end
+            item
+              XValue = 8.000000000000000000
+              XValueText = 'Sep'
+              YValue = 318.000000000000000000
+            end
+            item
+              XValue = 9.000000000000000000
+              XValueText = 'Oct'
+              YValue = 334.000000000000000000
+            end
+            item
+              XValue = 10.000000000000000000
+              XValueText = 'Nov'
+              YValue = 352.000000000000000000
+            end
+            item
+              XValue = 11.000000000000000000
+              XValueText = 'Dec'
+              YValue = 371.000000000000000000
+            end>
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'South'
+          Labels.Format = #8364' %.0fk'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          Stroke.Width = 2
+          XValues.Positions = []
+          YValues.Positions = []
+          Points = <
+            item
+              XValue = 0.000000000000000000
+              XValueText = 'Jan'
+              YValue = 168.000000000000000000
+            end
+            item
+              XValue = 1.000000000000000000
+              XValueText = 'Feb'
+              YValue = 172.000000000000000000
+            end
+            item
+              XValue = 2.000000000000000000
+              XValueText = 'Mar'
+              YValue = 181.000000000000000000
+            end
+            item
+              XValue = 3.000000000000000000
+              XValueText = 'Apr'
+              YValue = 178.000000000000000000
+            end
+            item
+              XValue = 4.000000000000000000
+              XValueText = 'May'
+              YValue = 192.000000000000000000
+            end
+            item
+              XValue = 5.000000000000000000
+              XValueText = 'Jun'
+              YValue = 204.000000000000000000
+            end
+            item
+              XValue = 6.000000000000000000
+              XValueText = 'Jul'
+              YValue = 212.000000000000000000
+            end
+            item
+              XValue = 7.000000000000000000
+              XValueText = 'Aug'
+              YValue = 199.000000000000000000
+            end
+            item
+              XValue = 8.000000000000000000
+              XValueText = 'Sep'
+              YValue = 221.000000000000000000
+            end
+            item
+              XValue = 9.000000000000000000
+              XValueText = 'Oct'
+              YValue = 229.000000000000000000
+            end
+            item
+              XValue = 10.000000000000000000
+              XValueText = 'Nov'
+              YValue = 240.000000000000000000
+            end
+            item
+              XValue = 11.000000000000000000
+              XValueText = 'Dec'
+              YValue = 246.000000000000000000
+            end>
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'West'
+          Labels.Format = #8364' %.0fk'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          Stroke.Width = 2
+          XValues.Positions = []
+          YValues.Positions = []
+          Points = <
+            item
+              XValue = 0.000000000000000000
+              XValueText = 'Jan'
+              YValue = 121.000000000000000000
+            end
+            item
+              XValue = 1.000000000000000000
+              XValueText = 'Feb'
+              YValue = 128.000000000000000000
+            end
+            item
+              XValue = 2.000000000000000000
+              XValueText = 'Mar'
+              YValue = 125.000000000000000000
+            end
+            item
+              XValue = 3.000000000000000000
+              XValueText = 'Apr'
+              YValue = 134.000000000000000000
+            end
+            item
+              XValue = 4.000000000000000000
+              XValueText = 'May'
+              YValue = 140.000000000000000000
+            end
+            item
+              XValue = 5.000000000000000000
+              XValueText = 'Jun'
+              YValue = 146.000000000000000000
+            end
+            item
+              XValue = 6.000000000000000000
+              XValueText = 'Jul'
+              YValue = 153.000000000000000000
+            end
+            item
+              XValue = 7.000000000000000000
+              XValueText = 'Aug'
+              YValue = 149.000000000000000000
+            end
+            item
+              XValue = 8.000000000000000000
+              XValueText = 'Sep'
+              YValue = 158.000000000000000000
+            end
+            item
+              XValue = 9.000000000000000000
+              XValueText = 'Oct'
+              YValue = 164.000000000000000000
+            end
+            item
+              XValue = 10.000000000000000000
+              XValueText = 'Nov'
+              YValue = 171.000000000000000000
+            end
+            item
+              XValue = 11.000000000000000000
+              XValueText = 'Dec'
+              YValue = 179.000000000000000000
+            end>
+        end>
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end
