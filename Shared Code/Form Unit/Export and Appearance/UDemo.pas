@@ -159,6 +159,9 @@ const
   CLegendPositions: array[0..4] of TTMSFNCChartLegendPosition = (lpTopCenter, lpCenterRight, lpBottomCenter,
     lpCenterLeft, lpTopLeft);
   CSubtitle = 'Thousands';
+  { the folder of the demo's files in the temporary folder: the notes name it, not the whole path, which wraps over
+    several lines on macOS }
+  CExportFolderName = 'TMS FNC Chart Export demo';
   { the size and sharpness of the PNG }
   CPNGWidth = 800;
   CPNGHeight = 450;
@@ -169,7 +172,7 @@ const
 {$IFNDEF WEBLIB}
 function ExportFolder: string;
 begin
-  Result := System.IOUtils.TPath.Combine(System.IOUtils.TPath.GetTempPath, 'TMS FNC Chart Export demo');
+  Result := System.IOUtils.TPath.Combine(System.IOUtils.TPath.GetTempPath, CExportFolderName);
   ForceDirectories(Result);
 end;
 {$ENDIF}
@@ -177,6 +180,7 @@ end;
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   OrderTabs(Self);
+  LimitFormSize(Self);
   {$IFDEF WEBLIB}
   // a WEB chart saves a PNG as a download; the export window, SVG and the clipboard are not on WEB
   ExportWindowButton.Visible := False;
@@ -184,7 +188,7 @@ begin
   CopyButton.Visible := False;
   SetText(ExportNote, 'The PNG comes as a download of the browser.');
   {$ELSE}
-  SetText(ExportNote, 'Files go to ' + ExportFolder + '.');
+  SetText(ExportNote, 'Files go to "' + CExportFolderName + '" in the temporary folder.');
   {$ENDIF}
   AddSales;
   ApplySettings;
@@ -304,7 +308,7 @@ end;
 
 procedure TForm1.ShowSaved(const AFileName: string);
 begin
-  SetText(ExportNote, 'Saved ' + AFileName + '.');
+  SetText(ExportNote, 'Saved ' + ExtractFileName(AFileName) + ' in "' + CExportFolderName + '".');
 end;
 
 procedure TForm1.SettingChange(Sender: TObject);

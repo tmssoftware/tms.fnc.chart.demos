@@ -157,6 +157,7 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  LimitFormSize(Self);
   {$IFDEF VCL}
   PlainPanels([Header, HeaderText, SettingsPanel, AskBox, ProposalBox, Content, SideColumn]);
   {$ENDIF}

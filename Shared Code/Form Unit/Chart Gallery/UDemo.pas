@@ -246,6 +246,7 @@ procedure TForm1.FormCreate(Sender: TObject);
 var
   I: Integer;
 begin
+  LimitFormSize(Self);
   {$IFDEF VCL}
   PlainPanels([Header, HeaderText, SettingsPanel, Content]);
   {$ENDIF}
