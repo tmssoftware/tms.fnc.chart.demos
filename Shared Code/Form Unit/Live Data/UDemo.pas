@@ -17,20 +17,20 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCChart,
-  VCL.TMSFNCChartRangeNavigator;
+  VCL.TMSFNCChartRangeNavigator, UChartDemoChrome;
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.ListBox, FMX.Controls.Presentation,
   FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCChart,
-  FMX.TMSFNCChartRangeNavigator;
+  FMX.TMSFNCChartRangeNavigator, UChartDemoChrome;
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCChart, WEBLib.TMSFNCChartRangeNavigator;
+  WEBLib.TMSFNCChart, WEBLib.TMSFNCChartRangeNavigator, UChartDemoChrome;
   {$ENDIF}
 
 type
@@ -113,18 +113,6 @@ begin
   Result := x - Trunc(x);
 end;
 
-procedure PaintTexts(const ALabels: array of TLabel; AColor: TTMSFNCGraphicsColor);
-var
-  I: Integer;
-begin
-  for I := 0 to High(ALabels) do
-    {$IFDEF FMX}
-    ALabels[I].TextSettings.FontColor := AColor;
-    {$ELSE}
-    ALabels[I].Font.Color := AColor;
-    {$ENDIF}
-end;
-
 { the panels without a surface of their own show the window background (VCL and WEB; an FMX layout has none) }
 procedure PaintBoxes(const ABoxes: array of TDemoBox; AColor: TTMSFNCGraphicsColor);
 {$IFNDEF FMX}
@@ -161,15 +149,6 @@ begin
   end;
 end;
 {$ENDIF}
-
-procedure SetText(ALabel: TLabel; const AText: string);
-begin
-  {$IFDEF FMX}
-  ALabel.Text := AText;
-  {$ELSE}
-  ALabel.Caption := AText;
-  {$ENDIF}
-end;
 
 procedure SetButtonText(AButton: TButton; const AText: string);
 begin
@@ -233,7 +212,10 @@ procedure TForm1.ThemeChanged(Sender: TObject);
 var
   t: TTMSFNCResolvedTheme;
 begin
-  ThemeCombo.ItemIndex := ThemeCombo.Items.IndexOf(TTMSFNCTheme.Current);
+  if csDestroying in ComponentState then
+    Exit;
+  PaintForm(Self, ThemeColors);
+  ShowThemeChoice(ThemeCombo);
   t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
   if not Assigned(t) then
     Exit;

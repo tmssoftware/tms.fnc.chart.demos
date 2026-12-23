@@ -14,20 +14,20 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCChart,
-  VCL.TMSFNCChartEditor;
+  VCL.TMSFNCChartEditor, UChartDemoChrome;
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.ListBox, FMX.Controls.Presentation,
   FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCChart,
-  FMX.TMSFNCChartEditor;
+  FMX.TMSFNCChartEditor, UChartDemoChrome;
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCChart, WEBLib.TMSFNCChartEditor;
+  WEBLib.TMSFNCChart, WEBLib.TMSFNCChartEditor, UChartDemoChrome;
   {$ENDIF}
 
 type
@@ -113,7 +113,7 @@ const
     (Name: 'Stacked area'; ChartType: ctStackedArea; Title: 'Electricity production by source';
       Subtitle: 'GWh per month'; Format: '%.0f GWh';
       Note: 'Stacked areas pile the series on top of each other: the total and the part of every series over time.'),
-    (Name: 'Percentage area'; ChartType: ctStackedPercentageArea; Title: 'Share of every source';
+    (Name: 'Stacked area (%)'; ChartType: ctStackedPercentageArea; Title: 'Share of every source';
       Subtitle: 'Percent of the production per month'; Format: '%.0f GWh';
       Note: 'Every moment adds up to 100 %: the share of every series over time, whatever the total.'),
     (Name: 'Range area'; ChartType: ctRangeArea; Title: 'Sales forecast';
@@ -126,7 +126,7 @@ const
       Format: '%.0fk'; Note: 'Bars compare the values of categories; side by side they compare series per category.'),
     (Name: 'Stacked bar'; ChartType: ctStackedBar; Title: 'Support tickets per weekday'; Subtitle: 'By priority';
       Format: '%.0f'; Note: 'Stacked bars show the total of every category and the part of every series in it.'),
-    (Name: 'Percentage bar'; ChartType: ctStackedPercentageBar; Title: 'Survey answers';
+    (Name: 'Stacked bar (%)'; ChartType: ctStackedPercentageBar; Title: 'Survey answers';
       Subtitle: 'Share of the answers per question'; Format: '%.0f answers';
       Note: 'Every bar is 100 %: it compares the shares within categories of a different size.'),
     (Name: 'Waterfall'; ChartType: ctWaterfall; Title: 'From revenue to profit'; Subtitle: 'Thousand EUR';
@@ -136,12 +136,12 @@ const
     (Name: 'Histogram'; ChartType: ctHistogram; Title: 'Order values';
       Subtitle: 'Number of orders per range of the value in EUR'; Format: '%.0f';
       Note: CNew + 'A histogram counts raw values in bins of equal width: the shape of a distribution.'),
-    (Name: 'Marker'; ChartType: ctMarker; Title: 'Daily temperature readings'; Subtitle: 'Degrees Celsius at noon';
+    (Name: 'Markers'; ChartType: ctMarker; Title: 'Daily temperature readings'; Subtitle: 'Degrees Celsius at noon';
       Format: '%.1f'; Note: 'Markers show single measurements without a line that suggests values between them.'),
     (Name: 'XY line'; ChartType: ctXYLine; Title: 'Fuel use by speed'; Subtitle: 'Litres per 100 km at km/h';
       Format: '%.1f l';
       Note: 'An XY line joins points at their own X values: the X axis is a scale of numbers, not categories.'),
-    (Name: 'XY marker'; ChartType: ctXYMarker; Title: 'Height and weight';
+    (Name: 'XY markers'; ChartType: ctXYMarker; Title: 'Height and weight';
       Subtitle: 'Centimetres and kilograms of 40 people'; Format: '%.0f kg';
       Note: 'A scatter plot shows how two measures relate: every marker is one item at its X and Y values.'),
     (Name: 'Bubble'; ChartType: ctBubble; Title: 'Products by price and rating';
@@ -163,7 +163,8 @@ const
     (Name: 'Heat map'; ChartType: ctHeatMap; Title: 'Visits per hour'; Subtitle: 'Working days, 8:00 to 18:00';
       Format: '%.0f';
       Note: CNew + 'A heat map colors a grid of values: every series is a row, every category a column.'),
-    (Name: 'OHLC'; ChartType: ctOHLC; Title: 'Share price'; Subtitle: 'EUR per day, four weeks'; Format: '%.2f';
+    (Name: 'Open, high, low, close'; ChartType: ctOHLC; Title: 'Share price'; Subtitle: 'EUR per day, four weeks';
+      Format: '%.2f';
       Note: 'OHLC bars show the open, high, low and close of every period: the tick on the left is the open, ' +
       'the one on the right the close.'),
     (Name: 'Candlestick'; ChartType: ctCandleStick; Title: 'Share price'; Subtitle: 'EUR per day, four weeks';
@@ -193,18 +194,6 @@ var
 begin
   x := Abs(Sin(I * 12.9898) * 43758.5453);
   Result := x - Trunc(x);
-end;
-
-procedure PaintTexts(const ALabels: array of TLabel; AColor: TTMSFNCGraphicsColor);
-var
-  I: Integer;
-begin
-  for I := 0 to High(ALabels) do
-    {$IFDEF FMX}
-    ALabels[I].TextSettings.FontColor := AColor;
-    {$ELSE}
-    ALabels[I].Font.Color := AColor;
-    {$ENDIF}
 end;
 
 { the panels without a surface of their own show the window background (VCL and WEB; an FMX layout has none) }
@@ -253,15 +242,6 @@ begin
 end;
 {$ENDIF}
 
-procedure SetText(ALabel: TLabel; const AText: string);
-begin
-  {$IFDEF FMX}
-  ALabel.Text := AText;
-  {$ELSE}
-  ALabel.Caption := AText;
-  {$ENDIF}
-end;
-
 procedure TForm1.FormCreate(Sender: TObject);
 var
   I: Integer;
@@ -295,7 +275,10 @@ procedure TForm1.ThemeChanged(Sender: TObject);
 var
   t: TTMSFNCResolvedTheme;
 begin
-  ThemeCombo.ItemIndex := ThemeCombo.Items.IndexOf(TTMSFNCTheme.Current);
+  if csDestroying in ComponentState then
+    Exit;
+  PaintForm(Self, ThemeColors);
+  ShowThemeChoice(ThemeCombo);
   t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
   if not Assigned(t) then
     Exit;

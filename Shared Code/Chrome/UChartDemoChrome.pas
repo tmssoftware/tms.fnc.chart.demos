@@ -56,6 +56,7 @@ procedure SetText(ALabel: TLabel; const AText: string);
 function IsChecked(ACheck: TCheckBox): Boolean;
 procedure SetChecked(ACheck: TCheckBox; AChecked: Boolean);
 procedure ToggleRowCheck(ALabel: TLabel);
+procedure OrderTabs(AForm: TForm);
 procedure ShowThemeChoice(ACombo: TComboBox);
 procedure ApplyThemeChoice(ACombo: TComboBox; AManager: TTMSFNCThemeManager);
 
@@ -128,6 +129,19 @@ begin
       TMemo(c).Color := clWindow;
       TMemo(c).Font.Color := clWindowText;
     end;
+    {$IFDEF WEBLIB}
+    // a WEB button or combo box takes the surface and text colors of the theme
+    if c is TButton then
+    begin
+      TButton(c).Color := AColors.Surface;
+      TButton(c).Font.Color := AColors.Text;
+    end
+    else if c is TComboBox then
+    begin
+      TComboBox(c).Color := AColors.Surface;
+      TComboBox(c).Font.Color := AColors.Text;
+    end;
+    {$ENDIF}
     if (c is TScrollBox) or (c is TMemo) or (c is TButton) or (c is TCheckBox) then
       Look(TWinControl(c), 'DarkMode_Explorer')
     else if c is TComboBox then
@@ -246,6 +260,34 @@ begin
   {$ELSE}
   for I := 0 to ALabel.Parent.ControlCount - 1 do
     Toggle(ALabel.Parent.Controls[I]);
+  {$ENDIF}
+end;
+
+{$IFDEF FMX}
+{ every control takes its place in the tab order of its parent }
+procedure OrderChildren(AParent: TFmxObject);
+var
+  I, order: Integer;
+begin
+  order := 0;
+  for I := 0 to AParent.ChildrenCount - 1 do
+  begin
+    if AParent.Children[I] is TControl then
+    begin
+      TControl(AParent.Children[I]).TabOrder := order;
+      Inc(order);
+    end;
+    OrderChildren(AParent.Children[I]);
+  end;
+end;
+{$ENDIF}
+
+{ Tab walks the controls of the page in order: FMX adds a control to the tab list of its parent only when the form file
+  streams its TabOrder, which a form written by hand does not; on VCL and WEB the creation order is the tab order }
+procedure OrderTabs(AForm: TForm);
+begin
+  {$IFDEF FMX}
+  OrderChildren(AForm);
   {$ENDIF}
 end;
 

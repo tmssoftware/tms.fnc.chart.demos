@@ -93,6 +93,7 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="..\..\Shared Code\Chrome\UChartDemoChrome.pas"/>
         <DCCReference Include="..\..\Shared Code\Form Unit\Live Data\UDemo.pas">
             <Form>Form1</Form>
             <FormType>dfm</FormType>

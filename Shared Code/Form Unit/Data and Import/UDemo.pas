@@ -220,6 +220,7 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  OrderTabs(Self);
   {$IFDEF VCL}
   DataMemo.ScrollBars := ssVertical;
   {$ENDIF}
