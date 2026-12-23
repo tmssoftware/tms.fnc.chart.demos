@@ -353,7 +353,9 @@ begin
   f := System.IOUtils.TPath.Combine(ExportFolder, 'revenue.png');
   {$ENDIF}
   RevenueChart.SaveToImage(f, CPNGWidth, CPNGHeight, CPNGSharpness);
+  {$IFNDEF WEBLIB}
   ShowSaved(f);
+  {$ENDIF}
 end;
 
 procedure TForm1.SVGButtonClick(Sender: TObject);
