@@ -1,0 +1,327 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Live Data'
+  ClientHeight = 720
+  ClientWidth = 1200
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1200.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 976.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 936.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 936.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Live Data'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 936.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'A machine monitor fed by a timer: two linked charts keep the latest readings and share one tooltip.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object SettingsPanel: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 632.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object FeedCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Feed'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object FeedButton: TButton
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Pause'
+      TextSettings.Trimming = None
+      OnClick = FeedButtonClick
+    end
+    object StatusLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 88.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      AutoSize = True
+      TextSettings.VertAlign = Leading
+      StyledSettings = [Family, Size, Style]
+      Text = 'A reading every half second.'
+      TabOrder = 2
+      WordWrap = True
+    end
+    object PointsCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Points kept'
+      TabOrder = 3
+      WordWrap = False
+    end
+    object PointsCombo: TComboBox
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 176.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      OnChange = PointsComboChange
+    end
+    object TryCaption: TLabel
+      Align = Top
+      Margins.Top = 24.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 232.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Try this'
+      TabOrder = 5
+      WordWrap = False
+    end
+    object TryText: TLabel
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 260.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 140.000000000000000000
+      Size.PlatformDefault = False
+      AutoSize = True
+      TextSettings.VertAlign = Leading
+      StyledSettings = [Family, Size, Style]
+      Text = 'Point at a chart: both stop scrolling and one tooltip shows the readings of that moment. Drag a rectangle to zoom; drag the window of the navigator to move through the run; a double-click shows all again.'
+      TabOrder = 6
+      WordWrap = True
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 292.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 892.000000000000000000
+    Size.Height = 632.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object Navigator: TTMSFNCChartRangeNavigator
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 568.000000000000000000
+      Size.Width = 892.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Link = ChartLink
+      Look = lkModern
+    end
+    object TemperatureChart: TTMSFNCChart
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 892.000000000000000000
+      Size.Height = 280.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      InteractionOptions.ModernZoomPan = True
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      InteractionOptions.PauseOnHover = True
+      Legend.Visible = False
+      Link = ChartLink
+      Title.TextHorizontalAlignment = gtaLeading
+      SeriesMargins.Right = 20
+      YAxis.AutoSize = False
+      YAxis.Positions = [ypLeft]
+      YAxis.Width = 44.000000000000000000
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Temperature'
+      Title.Subtitle = 'Bearing, degrees Celsius'
+      Series = <
+        item
+          AutoXRange = arEnabled
+          ChartType = ctLine
+          LegendText = 'Temperature'
+          Labels.Format = '%.1f '#176'C'
+          MaxPoints = 120
+          Stroke.Width = 2
+          XValues.CalendarUnits = True
+          YGrid.Visible = True
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          AutoYRange = arDisabled
+          MaxY = 100.000000000000000000
+          MinY = 40.000000000000000000
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
+          YValues.ReferenceLines = <
+            item
+              Value = 90.000000000000000000
+              Text = 'Alarm at 90 '#176'C'
+            end>
+        end>
+    end
+    object VibrationChart: TTMSFNCChart
+      Align = Client
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 292.000000000000000000
+      Size.Width = 892.000000000000000000
+      Size.Height = 264.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Look = lkModern
+      InteractionOptions.ModernZoomPan = True
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      InteractionOptions.PauseOnHover = True
+      Legend.Visible = False
+      Link = ChartLink
+      Title.TextHorizontalAlignment = gtaLeading
+      SeriesMargins.Right = 20
+      YAxis.AutoSize = False
+      YAxis.Positions = [ypLeft]
+      YAxis.Width = 44.000000000000000000
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Vibration'
+      Title.Subtitle = 'Velocity, mm/s'
+      Series = <
+        item
+          AutoXRange = arEnabled
+          ChartType = ctLine
+          LegendText = 'Vibration'
+          Labels.Format = '%.2f mm/s'
+          MaxPoints = 120
+          Stroke.Width = 2
+          XValues.CalendarUnits = True
+          YGrid.Visible = True
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          AutoYRange = arEnabledZeroBased
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
+        end>
+    end
+  end
+  object ChartLink: TTMSFNCChartLink
+  end
+  object FeedTimer: TTimer
+    Enabled = False
+    Interval = 500
+    OnTimer = FeedTimerTimer
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end
