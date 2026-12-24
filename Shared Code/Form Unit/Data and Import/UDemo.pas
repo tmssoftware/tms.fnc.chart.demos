@@ -248,6 +248,9 @@ begin
   Orders.FieldDefs.Add('Revenue', ftFloat);
   Orders.FieldDefs.Add('Cost', ftFloat);
   Orders.CreateDataSet;
+  {$IFDEF WEBLIB}
+  Orders.Active := True; // CreateDataSet does not open a TMS WEB Core client dataset
+  {$ENDIF}
   Orders.DisableControls;
   try
     for m := 0 to High(CMonths) do
