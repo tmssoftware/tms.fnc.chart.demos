@@ -35,7 +35,7 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart,
   UChartDemoChrome;
   {$ENDIF}
 
@@ -151,6 +151,7 @@ end;
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   OrderTabs(Self);
+  SizeTexts(Self);
   LimitFormSize(Self);
   AddWeeks;
   ApplySettings;

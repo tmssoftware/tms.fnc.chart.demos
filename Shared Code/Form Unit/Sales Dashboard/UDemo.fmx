@@ -299,12 +299,15 @@ object Form1: TForm1
         Size.Height = 300.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
+        Look = lkModern
         InteractionOptions.ShowTooltips = True
         InteractionOptions.AllowKeyboardNavigation = True
         Legend.Interactive = True
         Title.TextHorizontalAlignment = gtaLeading
-        Legend.Position = lpTopRight
         Legend.Beside = True
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Wrap = True
         Title.Text = 'Orders per quarter'
         Title.Subtitle = '2025 and 2026'
         Series = <
@@ -319,6 +322,7 @@ object Form1: TForm1
             YValues.Decimals = -2
             YValues.CompactNumbers = True
             YGrid.Visible = True
+            YValues.MajorUnitTickMarkColor = claNull
             Points = <
               item
                 XValue = 0.000000000000000000
@@ -353,6 +357,7 @@ object Form1: TForm1
             YValues.CompactNumbers = True
             XValues.Positions = []
             YValues.Positions = []
+            YValues.MajorUnitTickMarkColor = claNull
             Points = <
               item
                 XValue = 0.000000000000000000
@@ -385,10 +390,15 @@ object Form1: TForm1
         Size.Height = 316.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
+        Look = lkModern
         InteractionOptions.ShowTooltips = True
         InteractionOptions.AllowKeyboardNavigation = True
         Legend.Visible = False
         Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
         Title.Text = 'Revenue by channel'
         Title.Subtitle = 'Thousand EUR, 2026'
         Series = <
@@ -400,9 +410,10 @@ object Form1: TForm1
             Legend.Position = lpCenterRight
             Pie.AutoSize = False
             Pie.Size = 180.000000000000000000
-            Pie.InnerSize = 108.000000000000000000
+            Pie.InnerSize = 115.200000000000002842
             Pie.Position = ppCenterLeft
             Pie.Margins.Left = 24
+            YValues.MajorUnitTickMarkColor = claNull
             Points = <
               item
                 LegendText = 'Web shop'
@@ -431,12 +442,15 @@ object Form1: TForm1
       Size.Height = 632.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
+      Look = lkModern
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
       Legend.Interactive = True
       Title.TextHorizontalAlignment = gtaLeading
-      Legend.Position = lpTopRight
       Legend.Beside = True
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Wrap = True
       Title.Text = 'Revenue per month'
       Title.Subtitle = 'Thousand EUR, three regions, 2026'
       Series = <
@@ -451,6 +465,8 @@ object Form1: TForm1
           YValues.Decimals = -2
           Stroke.Width = 2
           YGrid.Visible = True
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
           Points = <
             item
               XValue = 0.000000000000000000
@@ -525,6 +541,8 @@ object Form1: TForm1
           Stroke.Width = 2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
           Points = <
             item
               XValue = 0.000000000000000000
@@ -599,6 +617,8 @@ object Form1: TForm1
           Stroke.Width = 2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
           Points = <
             item
               XValue = 0.000000000000000000

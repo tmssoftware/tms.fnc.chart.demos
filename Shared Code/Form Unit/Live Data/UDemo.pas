@@ -29,7 +29,7 @@ uses
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme,
   WEBLib.TMSFNCChart, WEBLib.TMSFNCChartRangeNavigator, UChartDemoChrome;
   {$ENDIF}
 
@@ -177,6 +177,7 @@ begin
     if CPointsChoices[I].Count = TemperatureChart.Series[0].MaxPoints then
       PointsCombo.ItemIndex := I;
   end;
+  SizeTexts(Self);
   // the minute before the start, then the timer goes on from now
   start := Now - CHistory * CInterval;
   for I := 1 to CHistory do

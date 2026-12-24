@@ -39,7 +39,7 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart,
   UChartDemoChrome;
   {$ENDIF}
 
@@ -115,7 +115,9 @@ type
     procedure ClearSales;
     procedure ApplySettings;
     procedure Play;
+    {$IFNDEF WEBLIB}
     procedure ShowSaved(const AFileName: string);
+    {$ENDIF}
     procedure ThemeChanged(Sender: TObject);
   end;
 
@@ -159,9 +161,11 @@ const
   CLegendPositions: array[0..4] of TTMSFNCChartLegendPosition = (lpTopCenter, lpCenterRight, lpBottomCenter,
     lpCenterLeft, lpTopLeft);
   CSubtitle = 'Thousands';
+  {$IFNDEF WEBLIB}
   { the folder of the demo's files in the temporary folder: the notes name it, not the whole path, which wraps over
     several lines on macOS }
   CExportFolderName = 'TMS FNC Chart Export demo';
+  {$ENDIF}
   { the size and sharpness of the PNG }
   CPNGWidth = 800;
   CPNGHeight = 450;
@@ -180,6 +184,7 @@ end;
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   OrderTabs(Self);
+  SizeTexts(Self);
   LimitFormSize(Self);
   {$IFDEF WEBLIB}
   // a WEB chart saves a PNG as a download; the export window, SVG and the clipboard are not on WEB
@@ -306,10 +311,12 @@ begin
   Grow(ChannelChart.Series[0]);
 end;
 
+{$IFNDEF WEBLIB}
 procedure TForm1.ShowSaved(const AFileName: string);
 begin
   SetText(ExportNote, 'Saved ' + ExtractFileName(AFileName) + ' in "' + CExportFolderName + '".');
 end;
+{$ENDIF}
 
 procedure TForm1.SettingChange(Sender: TObject);
 begin

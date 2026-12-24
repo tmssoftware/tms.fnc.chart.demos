@@ -6,13 +6,13 @@ object Form1: TForm1
   ClientWidth = 1200
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -12
+  Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  TextHeight = 15
+  TextHeight = 17
   object Header: TPanel
     Align = alTop
     Left = 0
@@ -79,7 +79,7 @@ object Form1: TForm1
         Caption = 'Every chart type with sample data that suits it: pick a type, point at a value, or edit the chart.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -12
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -149,7 +149,7 @@ object Form1: TForm1
       Caption = 'Pick a chart type in the list.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -12
+      Font.Height = -13
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -211,13 +211,16 @@ object Form1: TForm1
       Width = 892
       Height = 632
       TabOrder = 0
+      Look = lkModern
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
       Legend.Interactive = True
-      Legend.Position = lpTopRight
       Legend.Beside = True
       Title.TextHorizontalAlignment = gtaLeading
       SeriesMargins.Right = 20
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Wrap = True
     end
   end
   object EditorDialog: TTMSFNCChartEditorDialog

@@ -185,13 +185,16 @@ object Form1: TForm1
       Size.Height = 632.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
+      Look = lkModern
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
       Legend.Interactive = True
-      Legend.Position = lpTopRight
       Legend.Beside = True
       Title.TextHorizontalAlignment = gtaLeading
       SeriesMargins.Right = 20
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Wrap = True
     end
   end
   object EditorDialog: TTMSFNCChartEditorDialog

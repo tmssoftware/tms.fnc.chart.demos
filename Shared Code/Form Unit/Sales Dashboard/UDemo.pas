@@ -32,7 +32,7 @@ uses
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme,
   WEBLib.TMSFNCChart, UChartDemoChrome;
   {$ENDIF}
 
@@ -157,6 +157,7 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  SizeTexts(Self);
   LimitFormSize(Self);
   {$IFDEF VCL}
   PlainPanels([Header, HeaderText, SettingsPanel, AskBox, ProposalBox, Content, SideColumn]);
