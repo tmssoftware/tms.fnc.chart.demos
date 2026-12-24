@@ -97,7 +97,7 @@ end;
 {$IFNDEF FMX}
 { the native controls of AParent and below: the scroll boxes in the surface color, the memos too under a dark theme
   (else in the window color of the platform); on VCL the dark look of Windows on buttons, check boxes, combo boxes,
-  memos and scroll bars under a dark theme ('DarkMode_Explorer' and 'DarkMode_CFD', Windows 10 1809 and later;
+  memos, list boxes and scroll bars under a dark theme ('DarkMode_Explorer' and 'DarkMode_CFD', Windows 10 1809 and later;
   older Windows keeps the light look) }
 procedure PaintNative(AParent: TWinControl; const AColors: TDemoColors);
 
@@ -144,7 +144,7 @@ begin
       TComboBox(c).Font.Color := AColors.Text;
     end;
     {$ENDIF}
-    if (c is TScrollBox) or (c is TMemo) or (c is TButton) or (c is TCheckBox) then
+    if (c is TScrollBox) or (c is TMemo) or (c is TListBox) or (c is TButton) or (c is TCheckBox) then
       Look(TWinControl(c), 'DarkMode_Explorer')
     else if c is TComboBox then
       Look(TWinControl(c), 'DarkMode_CFD');
