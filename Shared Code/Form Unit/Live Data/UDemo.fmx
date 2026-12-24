@@ -217,6 +217,7 @@ object Form1: TForm1
       Size.PlatformDefault = False
       TabOrder = 0
       Link = ChartLink
+      Look = lkModern
     end
     object TemperatureChart: TTMSFNCChart
       Align = Top
@@ -226,6 +227,7 @@ object Form1: TForm1
       Size.Height = 280.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
+      Look = lkModern
       InteractionOptions.ModernZoomPan = True
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
@@ -237,6 +239,10 @@ object Form1: TForm1
       YAxis.AutoSize = False
       YAxis.Positions = [ypLeft]
       YAxis.Width = 44.000000000000000000
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
       Title.Text = 'Temperature'
       Title.Subtitle = 'Bearing, degrees Celsius'
       Series = <
@@ -254,6 +260,8 @@ object Form1: TForm1
           AutoYRange = arDisabled
           MaxY = 100.000000000000000000
           MinY = 40.000000000000000000
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
           YValues.ReferenceLines = <
             item
               Value = 90.000000000000000000
@@ -270,6 +278,7 @@ object Form1: TForm1
       Size.Height = 264.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
+      Look = lkModern
       InteractionOptions.ModernZoomPan = True
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
@@ -281,6 +290,10 @@ object Form1: TForm1
       YAxis.AutoSize = False
       YAxis.Positions = [ypLeft]
       YAxis.Width = 44.000000000000000000
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
       Title.Text = 'Vibration'
       Title.Subtitle = 'Velocity, mm/s'
       Series = <
@@ -296,6 +309,8 @@ object Form1: TForm1
           YValues.NiceBounds = True
           YValues.Decimals = -2
           AutoYRange = arEnabledZeroBased
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
         end>
     end
   end

@@ -7,13 +7,13 @@ object Form1: TForm1
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -12
+  Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  TextHeight = 15
+  TextHeight = 17
   object Header: TPanel
     Top = 0
     Height = 72
@@ -369,7 +369,7 @@ object Form1: TForm1
           'Straight'
           'Smooth'
           'Smooth, within the values')
-        ItemIndex = 0
+        ItemIndex = 2
         OnChange = SettingChange
         Style = csDropDownList
       end
@@ -610,9 +610,14 @@ object Form1: TForm1
     object Chart: TTMSFNCChart
       Top = 0
       Align = alClient
+      Look = lkModern
       InteractionOptions.ModernZoomPan = True
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
       Title.Text = 'Website visitors per week'
       Title.Subtitle = '2026, with the launch in April'
       Series = <
@@ -661,6 +666,8 @@ object Form1: TForm1
           YValues.NiceBounds = True
           YValues.Decimals = -2
           YValues.CompactNumbers = True
+          YGrid.Visible = True
+          Smoothing = clsMonotone
           YValues.ReferenceLines = <
             item
               Font.Height = -12

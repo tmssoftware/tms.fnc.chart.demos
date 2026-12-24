@@ -6,13 +6,13 @@ object Form1: TForm1
   ClientWidth = 1200
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -12
+  Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  TextHeight = 15
+  TextHeight = 17
   object Header: TPanel
     Align = alTop
     Left = 0
@@ -79,7 +79,7 @@ object Form1: TForm1
         Caption = 'The sales of a year in three charts: point at a value, click a legend item to hide its series, or ask the charts about their data.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -12
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -134,7 +134,7 @@ object Form1: TForm1
       Caption = 'Point at a value to see it in a tooltip. Click a chart, then press the arrow keys, Home and End. Click a legend item to hide or show its series.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -12
+      Font.Height = -13
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -285,7 +285,7 @@ object Form1: TForm1
         Caption = 'The chart computes every figure from its data: no AI service, key or model is needed.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -12
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -305,7 +305,7 @@ object Form1: TForm1
         Caption = 'Pick a chart, then let it explain its trend or suggest the chart type that fits its data.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -12
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -348,12 +348,15 @@ object Form1: TForm1
         Width = 340
         Height = 300
         TabOrder = 0
+        Look = lkModern
         InteractionOptions.ShowTooltips = True
         InteractionOptions.AllowKeyboardNavigation = True
         Legend.Interactive = True
         Title.TextHorizontalAlignment = gtaLeading
-        Legend.Position = lpTopRight
         Legend.Beside = True
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Wrap = True
         Title.Text = 'Orders per quarter'
         Title.Subtitle = '2025 and 2026'
         Series = <
@@ -397,6 +400,7 @@ object Form1: TForm1
             YValues.Decimals = -2
             YValues.CompactNumbers = True
             YGrid.Visible = True
+            YValues.MajorUnitTickMarkColor = -1
             Points = <
               item
                 XValue = 0.000000000000000000
@@ -460,6 +464,7 @@ object Form1: TForm1
             YValues.CompactNumbers = True
             XValues.Positions = []
             YValues.Positions = []
+            YValues.MajorUnitTickMarkColor = -1
             Points = <
               item
                 XValue = 0.000000000000000000
@@ -495,10 +500,15 @@ object Form1: TForm1
         Width = 340
         Height = 316
         TabOrder = 1
+        Look = lkModern
         InteractionOptions.ShowTooltips = True
         InteractionOptions.AllowKeyboardNavigation = True
         Legend.Visible = False
         Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
         Title.Text = 'Revenue by channel'
         Title.Subtitle = 'Thousand EUR, 2026'
         Series = <
@@ -539,9 +549,10 @@ object Form1: TForm1
             Legend.Position = lpCenterRight
             Pie.AutoSize = False
             Pie.Size = 180.000000000000000000
-            Pie.InnerSize = 108.000000000000000000
+            Pie.InnerSize = 115.200000000000002842
             Pie.Position = ppCenterLeft
             Pie.Margins.Left = 24
+            YValues.MajorUnitTickMarkColor = -1
             Points = <
               item
                 LegendText = 'Web shop'
@@ -569,12 +580,15 @@ object Form1: TForm1
       Width = 536
       Height = 632
       TabOrder = 1
+      Look = lkModern
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
       Legend.Interactive = True
       Title.TextHorizontalAlignment = gtaLeading
-      Legend.Position = lpTopRight
       Legend.Beside = True
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Wrap = True
       Title.Text = 'Revenue per month'
       Title.Subtitle = 'Thousand EUR, three regions, 2026'
       Series = <
@@ -618,6 +632,8 @@ object Form1: TForm1
           YValues.Decimals = -2
           Stroke.Width = 2
           YGrid.Visible = True
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
           Points = <
             item
               XValue = 0.000000000000000000
@@ -721,6 +737,8 @@ object Form1: TForm1
           Stroke.Width = 2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
           Points = <
             item
               XValue = 0.000000000000000000
@@ -824,6 +842,8 @@ object Form1: TForm1
           Stroke.Width = 2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
           Points = <
             item
               XValue = 0.000000000000000000

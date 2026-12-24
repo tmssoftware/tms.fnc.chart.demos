@@ -26,7 +26,7 @@ uses
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme,
   WEBLib.TMSFNCChart, WEBLib.TMSFNCChartEditor, UChartDemoChrome;
   {$ENDIF}
 
@@ -254,6 +254,7 @@ begin
   ThemeChanged(nil);
   for I := 0 to High(CKinds) do
     TypeList.Items.Add(CKinds[I].Name);
+  SizeTexts(Self);
   TypeList.ItemIndex := 0;
   ShowKind(0);
 end;
@@ -302,7 +303,8 @@ begin
   EditorDialog.Execute;
 end;
 
-{ the chart shows the sample of a type: its title, its series and the note on when the type fits }
+{ the chart shows the sample of a type: its title, its series in the modern layout (ApplyModernLayout) and the note
+  on when the type fits }
 procedure TForm1.ShowKind(AIndex: Integer);
 var
   k: TGalleryKind;
@@ -321,6 +323,7 @@ begin
   finally
     GalleryChart.EndUpdate;
   end;
+  GalleryChart.ApplyModernLayout;
   SetText(NoteLabel, k.Note);
 end;
 

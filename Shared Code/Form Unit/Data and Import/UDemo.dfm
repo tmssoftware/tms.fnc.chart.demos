@@ -7,13 +7,13 @@ object Form1: TForm1
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -12
+  Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  TextHeight = 15
+  TextHeight = 17
   object Header: TPanel
     Top = 0
     Height = 72
@@ -317,6 +317,7 @@ object Form1: TForm1
       Top = 186
       Align = alClient
       DataSource = OrdersSource
+      Look = lkModern
       DataOptions.CategoryField = 'Month'
       DataOptions.ValueFields = 'Revenue'
       DataOptions.SeriesField = 'Region'
@@ -324,9 +325,11 @@ object Form1: TForm1
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
       Legend.Interactive = True
-      Legend.Position = lpTopCenter
       Legend.Beside = True
       Legend.Wrap = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
       Title.Text = 'Revenue per month'
       Title.Subtitle = 'Thousands'
       Series = <
@@ -368,6 +371,8 @@ object Form1: TForm1
           Mode = smStatistical
           YValues.NiceBounds = True
           YValues.Decimals = -2
+          YGrid.Visible = True
+          YValues.MajorUnitTickMarkColor = -1
         end>
       OnJSONAddSeries = ChartJSONAddSeries
     end

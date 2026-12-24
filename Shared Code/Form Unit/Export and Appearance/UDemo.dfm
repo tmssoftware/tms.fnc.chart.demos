@@ -7,13 +7,13 @@ object Form1: TForm1
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -12
+  Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  TextHeight = 15
+  TextHeight = 17
   object Header: TPanel
     Top = 0
     Height = 72
@@ -162,7 +162,7 @@ object Form1: TForm1
         Top = 196
         Height = 58
         Margins.Left = 16
-        Margins.Top = 0
+        Margins.Top = 8
         Margins.Right = 16
         Margins.Bottom = 4
         Align = alTop
@@ -583,8 +583,14 @@ object Form1: TForm1
       Margins.Right = 0
       Margins.Bottom = 0
       Align = alRight
+      Look = lkModern
       Legend.Visible = False
       NoDataText = 'No sales loaded'
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
       Title.Text = 'Revenue by channel'
       Title.WordWrap = True
       Title.Subtitle = 'Thousands'
@@ -629,16 +635,21 @@ object Form1: TForm1
           Labels.Visible = True
           Labels.PiePosition = lpOutside
           Labels.PiePercentage = True
-          Pie.InnerSize = 70
+          Pie.InnerSize = 85
+          YValues.MajorUnitTickMarkColor = -1
         end>
     end
     object RevenueChart: TTMSFNCChart
       Top = 0
       Align = alClient
+      Look = lkModern
       Legend.Position = lpTopCenter
       Legend.Beside = True
       Legend.Wrap = True
       NoDataText = 'No sales loaded'
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
       Title.Text = 'Revenue per month of the North, South and West regions, January to December'
       Title.WordWrap = True
       Title.Subtitle = 'Thousands'
@@ -682,11 +693,13 @@ object Form1: TForm1
           Labels.Format = '%.0f'
           Labels.Visible = True
           Labels.Overlap = cloMove
-          Markers.Visible = True
           Mode = smStatistical
           Stroke.Width = 2
           YValues.NiceBounds = True
           YValues.Decimals = -2
+          YGrid.Visible = True
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
         end
         item
           Bar.Spacing = 20
@@ -726,13 +739,14 @@ object Form1: TForm1
           Labels.Format = '%.0f'
           Labels.Visible = True
           Labels.Overlap = cloMove
-          Markers.Visible = True
           Mode = smStatistical
           Stroke.Width = 2
           YValues.NiceBounds = True
           YValues.Decimals = -2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
         end
         item
           Bar.Spacing = 20
@@ -772,13 +786,14 @@ object Form1: TForm1
           Labels.Format = '%.0f'
           Labels.Visible = True
           Labels.Overlap = cloMove
-          Markers.Visible = True
           Mode = smStatistical
           Stroke.Width = 2
           YValues.NiceBounds = True
           YValues.Decimals = -2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
         end>
     end
   end

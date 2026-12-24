@@ -19,8 +19,8 @@ uses
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Objects, FMX.Layouts,
-  FMX.StdCtrls, FMX.ListBox,
+  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Objects,
+  FMX.Layouts, FMX.StdCtrls, FMX.ListBox,
   FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCTheme;
   {$ENDIF}
 
@@ -57,6 +57,7 @@ function IsChecked(ACheck: TCheckBox): Boolean;
 procedure SetChecked(ACheck: TCheckBox; AChecked: Boolean);
 procedure ToggleRowCheck(ALabel: TLabel);
 procedure OrderTabs(AForm: TForm);
+procedure SizeTexts(AForm: TForm);
 procedure LimitFormSize(AForm: TForm);
 procedure ShowThemeChoice(ACombo: TComboBox);
 procedure ApplyThemeChoice(ACombo: TComboBox; AManager: TTMSFNCThemeManager);
@@ -292,18 +293,53 @@ begin
   {$ENDIF}
 end;
 
+{$IFDEF FMX}
+{ the texts of AParent and its children that take the size of the style (labels, buttons, check boxes and the items of
+  lists and combo boxes) in the text size of the page; captions and titles keep the size of their own }
+procedure SizeChildren(AParent: TFmxObject; ASize: Single);
+var
+  I: Integer;
+  t: ITextSettings;
+begin
+  for I := 0 to AParent.ChildrenCount - 1 do
+  begin
+    if Supports(AParent.Children[I], ITextSettings, t) and (TStyledSetting.Size in t.StyledSettings) then
+    begin
+      t.StyledSettings := t.StyledSettings - [TStyledSetting.Size];
+      t.TextSettings.Font.Size := ASize;
+    end;
+    SizeChildren(AParent.Children[I], ASize);
+  end;
+end;
+{$ENDIF}
+
+{ the text of the page in the size of the TMS FNC demos (CTextSize): the form file sets it on VCL and WEB (its font),
+  an FMX control takes the smaller size of the style; call it when the lists hold their items }
+procedure SizeTexts(AForm: TForm);
+{$IFDEF FMX}
+const
+  CTextSize = 13;
+{$ENDIF}
+begin
+  {$IFDEF FMX}
+  SizeChildren(AForm, CTextSize);
+  {$ENDIF}
+end;
+
 { the window does not shrink below a share of its design size (CMinSizePercent): the charts, the notes and the buttons of
   the page keep the room their layout needs; a browser page sizes itself, FMX constraints need Delphi 11 }
+{$IFDEF VCL}
+{$DEFINE DEMOMINSIZE}
+{$ENDIF}
+{$IFDEF FMX}{$IF CompilerVersion >= 35}
+{$DEFINE DEMOMINSIZE}
+{$IFEND}{$ENDIF}
 procedure LimitFormSize(AForm: TForm);
+{$IFDEF DEMOMINSIZE}
 const
   CMinSizePercent = 90;
+{$ENDIF}
 begin
-  {$IFDEF VCL}
-  {$DEFINE DEMOMINSIZE}
-  {$ENDIF}
-  {$IFDEF FMX}{$IF CompilerVersion >= 35}
-  {$DEFINE DEMOMINSIZE}
-  {$IFEND}{$ENDIF}
   {$IFDEF DEMOMINSIZE}
   AForm.Constraints.MinWidth := AForm.Width * CMinSizePercent div 100;
   AForm.Constraints.MinHeight := AForm.Height * CMinSizePercent div 100;

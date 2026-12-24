@@ -6,13 +6,13 @@ object Form1: TForm1
   ClientWidth = 1200
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -12
+  Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  TextHeight = 15
+  TextHeight = 17
   object Header: TPanel
     Align = alTop
     Left = 0
@@ -79,7 +79,7 @@ object Form1: TForm1
         Caption = 'A machine monitor fed by a timer: two linked charts keep the latest readings and share one tooltip.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -12
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
@@ -149,7 +149,7 @@ object Form1: TForm1
       Caption = 'A reading every half second.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -12
+      Font.Height = -13
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -224,7 +224,7 @@ object Form1: TForm1
       Caption = 'Point at a chart: both stop scrolling and one tooltip shows the readings of that moment. Drag a rectangle to zoom; drag the window of the navigator to move through the run; a double-click shows all again.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -12
+      Font.Height = -13
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -258,6 +258,7 @@ object Form1: TForm1
       Height = 64
       TabOrder = 0
       Link = ChartLink
+      Look = lkModern
     end
     object TemperatureChart: TTMSFNCChart
       Align = alTop
@@ -266,6 +267,7 @@ object Form1: TForm1
       Width = 892
       Height = 280
       TabOrder = 1
+      Look = lkModern
       InteractionOptions.ModernZoomPan = True
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
@@ -277,6 +279,10 @@ object Form1: TForm1
       YAxis.AutoSize = False
       YAxis.Positions = [ypLeft]
       YAxis.Width = 44.000000000000000000
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
       Title.Text = 'Temperature'
       Title.Subtitle = 'Bearing, degrees Celsius'
       Series = <
@@ -323,6 +329,8 @@ object Form1: TForm1
           AutoYRange = arDisabled
           MaxY = 100.000000000000000000
           MinY = 40.000000000000000000
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
           YValues.ReferenceLines = <
             item
               Value = 90.000000000000000000
@@ -342,6 +350,7 @@ object Form1: TForm1
       Width = 892
       Height = 264
       TabOrder = 2
+      Look = lkModern
       InteractionOptions.ModernZoomPan = True
       InteractionOptions.ShowTooltips = True
       InteractionOptions.AllowKeyboardNavigation = True
@@ -353,6 +362,10 @@ object Form1: TForm1
       YAxis.AutoSize = False
       YAxis.Positions = [ypLeft]
       YAxis.Width = 44.000000000000000000
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
       Title.Text = 'Vibration'
       Title.Subtitle = 'Velocity, mm/s'
       Series = <
@@ -397,6 +410,8 @@ object Form1: TForm1
           YValues.NiceBounds = True
           YValues.Decimals = -2
           AutoYRange = arEnabledZeroBased
+          YValues.MajorUnitTickMarkColor = -1
+          Smoothing = clsSpline
         end>
     end
   end

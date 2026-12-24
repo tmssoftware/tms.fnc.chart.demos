@@ -136,6 +136,7 @@ object Form1: TForm1
       object ExportNote: TLabel
         Align = Top
         Margins.Left = 16
+        Margins.Top = 8
         Margins.Right = 16
         Margins.Bottom = 4
         Position.Y = 196
@@ -524,8 +525,14 @@ object Form1: TForm1
       Position.Y = 0
       Size.Width = 340
       Size.PlatformDefault = False
+      Look = lkModern
       Legend.Visible = False
       NoDataText = 'No sales loaded'
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
       Title.Text = 'Revenue by channel'
       Title.WordWrap = True
       Title.Subtitle = 'Thousands'
@@ -540,17 +547,22 @@ object Form1: TForm1
           Labels.Visible = True
           Labels.PiePosition = lpOutside
           Labels.PiePercentage = True
-          Pie.InnerSize = 70
+          Pie.InnerSize = 85.000000000000000000
+          YValues.MajorUnitTickMarkColor = claNull
         end>
     end
     object RevenueChart: TTMSFNCChart
       Align = Client
       Position.Y = 0
       Size.PlatformDefault = False
+      Look = lkModern
       Legend.Position = lpTopCenter
       Legend.Beside = True
       Legend.Wrap = True
       NoDataText = 'No sales loaded'
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
       Title.Text = 'Revenue per month of the North, South and West regions, January to December'
       Title.WordWrap = True
       Title.Subtitle = 'Thousands'
@@ -564,11 +576,13 @@ object Form1: TForm1
           Labels.Format = '%.0f'
           Labels.Visible = True
           Labels.Overlap = cloMove
-          Markers.Visible = True
           Mode = smStatistical
           Stroke.Width = 2
           YValues.NiceBounds = True
           YValues.Decimals = -2
+          YGrid.Visible = True
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
         end
         item
           AutoXRange = arCommon
@@ -578,13 +592,14 @@ object Form1: TForm1
           Labels.Format = '%.0f'
           Labels.Visible = True
           Labels.Overlap = cloMove
-          Markers.Visible = True
           Mode = smStatistical
           Stroke.Width = 2
           YValues.NiceBounds = True
           YValues.Decimals = -2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
         end
         item
           AutoXRange = arCommon
@@ -594,13 +609,14 @@ object Form1: TForm1
           Labels.Format = '%.0f'
           Labels.Visible = True
           Labels.Overlap = cloMove
-          Markers.Visible = True
           Mode = smStatistical
           Stroke.Width = 2
           YValues.NiceBounds = True
           YValues.Decimals = -2
           XValues.Positions = []
           YValues.Positions = []
+          YValues.MajorUnitTickMarkColor = claNull
+          Smoothing = clsSpline
         end>
     end
   end

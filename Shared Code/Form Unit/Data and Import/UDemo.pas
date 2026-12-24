@@ -35,7 +35,7 @@ uses
   SysUtils, Types, Classes, WEBLib.JSON, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls,
   WEBLib.ExtCtrls, DB, WEBLib.CDS,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart,
   UChartDemoChrome;
   {$ENDIF}
 
@@ -221,6 +221,7 @@ end;
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   OrderTabs(Self);
+  SizeTexts(Self);
   LimitFormSize(Self);
   {$IFDEF VCL}
   DataMemo.ScrollBars := ssVertical;
@@ -379,7 +380,8 @@ begin
 end;
 
 { every series in the kind of "Show as", a point per category (statistical mode), on round steps: the series share
-  one value range (arCommonZeroBased), so each widens it to the same round ends; the first series shows the axes }
+  one value range (arCommonZeroBased), so each widens it to the same round ends; the first series shows the axes; the
+  series read from the data take the modern layout of the chart (ApplyModernLayout) }
 procedure TForm1.ShowKind;
 var
   I: Integer;
@@ -396,6 +398,7 @@ begin
   finally
     Chart.EndUpdate;
   end;
+  Chart.ApplyModernLayout;
 end;
 
 procedure TForm1.SourceComboChange(Sender: TObject);
