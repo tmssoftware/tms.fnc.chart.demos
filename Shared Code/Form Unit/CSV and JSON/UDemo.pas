@@ -180,8 +180,11 @@ begin
     values[I] := StrToFloat(SourceMemo.Lines[I]);
   s := Chart.LoadFromDataArray(0, values);
   s.LegendText := 'Values';
-  // the values have no names: the axis shows their numbers
+  // the values have no names: the axis shows a number for each
+  s.XValues.AutoUnits := False;
   s.XValues.MajorUnit := 1;
+  for I := 0 to High(values) do
+    s.Points[I].XValueText := IntToStr(I + 1);
 end;
 
 { the name of a series, from its JSON object }
