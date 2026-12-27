@@ -95,7 +95,7 @@ const
   CPlaces: array[0..3] of TTMSFNCChartLegendPosition = (lpTopCenter, lpCenterRight, lpBottomCenter, lpCenterLeft);
   CTitle = 'Visitors per month';
   CLongTitle = 'Visitors per month of the twelve cities, counted at the entrance of the museums and the parks, ' +
-    'from January to December of last year';
+    'from January to December of last year, with the visitors of the evening openings and the guided tours';
   CSubtitle = 'Thousands';
 
 procedure TForm1.FormCreate(Sender: TObject);

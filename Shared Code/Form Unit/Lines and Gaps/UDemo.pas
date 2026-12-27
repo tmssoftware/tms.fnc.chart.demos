@@ -72,10 +72,8 @@ implementation
 {$ENDIF}
 
 const
-  CMonths: array[0..11] of string = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov',
-    'Dec');
   CValues: array[0..11] of Integer = (212, 268, 221, 175, 230, 289, 301, 283, 198, 262, 341, 322);
-  { the months without a value }
+  { the months without a value: June and July }
   CMissingFrom = 5;
   CMissingTo = 6;
 
@@ -90,8 +88,9 @@ procedure TForm1.AddData;
 var
   m: Integer;
 begin
-  for m := 0 to High(CMonths) do
-    Chart.Series[0].AddPoint(CValues[m], CMonths[m]).Undefined := (m >= CMissingFrom) and (m <= CMissingTo);
+  for m := 0 to High(CValues) do
+    Chart.Series[0].AddXYPoint(EncodeDate(2026, m + 1, 1), CValues[m]).Undefined :=
+      (m >= CMissingFrom) and (m <= CMissingTo);
 end;
 
 procedure TForm1.ApplySettings;

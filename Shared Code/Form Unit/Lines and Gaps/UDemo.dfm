@@ -315,9 +315,9 @@ object Form1: TForm1
       Margins.Right = 0
       Margins.Bottom = 0
       Left = 0
-      Top = 460
+      Top = 446
       Width = 748
-      Height = 132
+      Height = 146
       Padding.Left = 16
       Padding.Top = 16
       Padding.Right = 16
@@ -352,7 +352,7 @@ object Form1: TForm1
         Left = 16
         Top = 42
         Width = 716
-        Height = 74
+        Height = 88
         TabStop = False
         BorderStyle = bsNone
         Font.Charset = DEFAULT_CHARSET
@@ -376,7 +376,7 @@ object Form1: TForm1
       Left = 0
       Top = 0
       Width = 748
-      Height = 448
+      Height = 434
       TabOrder = 0
       Look = lkModern
       InteractionOptions.ShowTooltips = True
@@ -389,6 +389,7 @@ object Form1: TForm1
       Title.Text = 'Revenue per month'
       Title.Subtitle = 'June and July are missing'
       Legend.Visible = False
+      SeriesMargins.Right = 24
       Series = <
         item
           Labels.Font.Height = -12
@@ -420,17 +421,18 @@ object Form1: TForm1
           Pie.Margins.Top = 10
           Pie.Margins.Right = 10
           Pie.Margins.Bottom = 10
-          AutoXRange = arCommon
+          AutoXRange = arEnabled
           AutoYRange = arCommonZeroBased
           ChartType = ctLine
           LegendText = 'Revenue'
-          Mode = smStatistical
           Stroke.Width = 2
           YValues.NiceBounds = True
           YValues.Decimals = -2
           YValues.MajorUnitTickMarkColor = -1
           YGrid.Visible = True
           Markers.Visible = True
+          Labels.Format = '%.0f'
+          XValues.CalendarUnits = True
         end>
     end
   end

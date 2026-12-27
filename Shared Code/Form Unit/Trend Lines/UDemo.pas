@@ -118,7 +118,7 @@ begin
     RemoveAdded(OrdersChart);
     RemoveAdded(CausesChart);
     if IsChecked(ChannelCheck) then
-      NameSerie(OrdersChart.AddTrendChannelBand(0, 0, CDays - 1, True, gcNull, 1, gcMediumPurple),
+      NameSerie(OrdersChart.AddTrendChannelBand(0, 0, CDays - 1, True, gcMediumPurple, 1, gcMediumPurple),
         'Channel').Fill.Opacity := CChannelOpacity;
     if IsChecked(AverageCheck) then
       NameSerie(OrdersChart.AddMovingAverage(0, 0, CDays - 1, StrToInt(DaysCombo.Items[DaysCombo.ItemIndex]), True,

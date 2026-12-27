@@ -43,9 +43,6 @@ type
     CornerCombo: TComboBox;
     GapLabel: TLabel;
     GapCombo: TComboBox;
-    FadeRow: TDemoBox;
-    FadeCheck: TCheckBox;
-    FadeLabel: TLabel;
     ThemeNote: TLabel;
     Content: TDemoBox;
     CodeCard: TDemoCard;
@@ -58,7 +55,6 @@ type
     procedure FormCreate(Sender: TObject);
     procedure SettingChange(Sender: TObject);
     procedure ThemeComboChange(Sender: TObject);
-    procedure CheckLabelClick(Sender: TObject);
   private
     procedure AddThemes;
     procedure AddData(AChart: TTMSFNCChart);
@@ -78,15 +74,17 @@ implementation
 
 const
   CMonths: array[0..5] of string = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun');
-  { the target, and the revenue of the North and South regions per month }
-  CValues: array[0..2] of array[0..5] of Integer = ((250, 260, 270, 280, 290, 300), (212, 226, 241, 255, 270, 289),
-    (168, 172, 181, 178, 192, 204));
+  { the revenue of the North and South regions, and the target per month }
+  CValues: array[0..2] of array[0..5] of Integer = ((212, 226, 241, 255, 270, 289), (168, 172, 181, 178, 192, 204),
+    (225, 235, 245, 255, 265, 275));
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   AddThemes;
   AddData(LeftChart);
   AddData(RightChart);
+  // a theme gives a chart the modern look, unless the look was set
+  RightChart.Look := lkClassic;
   ApplySettings;
   StartDemo(Self, ThemeCombo);
 end;
@@ -132,7 +130,6 @@ begin
     LeftChart.Title.Text := LookCombo.Items[LookCombo.ItemIndex] + ' look';
     LeftChart.ModernAppearance.BarCornerRadius := StrToInt(CornerCombo.Items[CornerCombo.ItemIndex]);
     LeftChart.ModernAppearance.BarGroupGap := StrToInt(GapCombo.Items[GapCombo.ItemIndex]);
-    LeftChart.ModernAppearance.AreaFade := IsChecked(FadeCheck);
   finally
     LeftChart.EndUpdate;
   end;
@@ -141,12 +138,6 @@ end;
 procedure TForm1.SettingChange(Sender: TObject);
 begin
   ApplySettings;
-end;
-
-{ a click on the label of a check box toggles it }
-procedure TForm1.CheckLabelClick(Sender: TObject);
-begin
-  ToggleRowCheck(Sender as TLabel);
 end;
 
 procedure TForm1.ThemeComboChange(Sender: TObject);

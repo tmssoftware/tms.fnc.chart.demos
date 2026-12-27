@@ -173,11 +173,15 @@ procedure TForm1.LoadArray;
 var
   values: TTMSFNCChartValuesArray;
   I: Integer;
+  s: TTMSFNCChartSerie;
 begin
   SetLength(values, SourceMemo.Lines.Count);
   for I := 0 to High(values) do
     values[I] := StrToFloat(SourceMemo.Lines[I]);
-  Chart.LoadFromDataArray(0, values).LegendText := 'Values';
+  s := Chart.LoadFromDataArray(0, values);
+  s.LegendText := 'Values';
+  // the values have no names: the axis shows their numbers
+  s.XValues.MajorUnit := 1;
 end;
 
 { the name of a series, from its JSON object }

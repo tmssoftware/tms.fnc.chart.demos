@@ -248,50 +248,6 @@ object Form1: TForm1
       TabOrder = 6
       OnChange = SettingChange
     end
-    object FadeRow: TPanel
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 4
-      Margins.Right = 0
-      Margins.Bottom = 0
-      Left = 16
-      Top = 236
-      Width = 216
-      Height = 26
-      TabOrder = 7
-      BorderStyle = bsNone
-      ShowCaption = False
-      object FadeCheck: TCheckBox
-        Align = alLeft
-        Left = 0
-        Top = 0
-        Width = 24
-        Height = 26
-        Caption = ''
-        Checked = True
-        State = cbChecked
-        TabOrder = 0
-        OnClick = SettingChange
-      end
-      object FadeLabel: TLabel
-        Align = alClient
-        Left = 24
-        Top = 0
-        Width = 192
-        Height = 26
-        Caption = 'Fade the area'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Segoe UI'
-        Font.Style = []
-        ParentFont = False
-        AutoSize = False
-        Layout = tlCenter
-        OnClick = CheckLabelClick
-      end
-    end
     object ThemeNote: TLabel
       Align = alTop
       AlignWithMargins = True
@@ -300,9 +256,9 @@ object Form1: TForm1
       Margins.Right = 0
       Margins.Bottom = 0
       Left = 16
-      Top = 270
+      Top = 240
       Width = 216
-      Height = 20
+      Height = 38
       Tag = 1
       Caption = 'The theme choice colors both charts.'
       Font.Charset = DEFAULT_CHARSET
@@ -336,9 +292,9 @@ object Form1: TForm1
       Margins.Right = 0
       Margins.Bottom = 0
       Left = 0
-      Top = 460
+      Top = 446
       Width = 748
-      Height = 132
+      Height = 146
       Padding.Left = 16
       Padding.Top = 16
       Padding.Right = 16
@@ -373,7 +329,7 @@ object Form1: TForm1
         Left = 16
         Top = 42
         Width = 716
-        Height = 74
+        Height = 88
         TabStop = False
         BorderStyle = bsNone
         Font.Charset = DEFAULT_CHARSET
@@ -385,7 +341,7 @@ object Form1: TForm1
           'Chart.Look := lkModern;'
           'Chart.ModernAppearance.BarCornerRadius := 4;'
           'Chart.ModernAppearance.BarGroupGap := 3;'
-          'ThemeManager.Theme := ''Fluent Dark'';')
+          'ThemeManager.Theme := ThemeCombo.Text;')
         ParentFont = False
         ReadOnly = True
         TabOrder = 0
@@ -397,7 +353,7 @@ object Form1: TForm1
       Left = 0
       Top = 0
       Width = 748
-      Height = 448
+      Height = 434
       TabOrder = 0
       BorderStyle = bsNone
       ShowCaption = False
@@ -406,7 +362,7 @@ object Form1: TForm1
         Left = 0
         Top = 0
         Width = 368
-        Height = 448
+        Height = 434
         TabOrder = 0
         Look = lkModern
         InteractionOptions.ShowTooltips = True
@@ -417,6 +373,7 @@ object Form1: TForm1
         Legend.Beside = True
         Legend.Wrap = True
         Title.Text = 'Left chart'
+        Legend.Position = lpTopCenter
         Series = <
           item
             Labels.Font.Height = -12
@@ -450,8 +407,8 @@ object Form1: TForm1
             Pie.Margins.Bottom = 10
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctArea
-            LegendText = 'Target'
+            ChartType = ctBar
+            LegendText = 'North'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -491,7 +448,7 @@ object Form1: TForm1
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
             ChartType = ctBar
-            LegendText = 'North'
+            LegendText = 'South'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -531,9 +488,10 @@ object Form1: TForm1
             Pie.Margins.Bottom = 10
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctBar
-            LegendText = 'South'
+            ChartType = ctLine
+            LegendText = 'Target'
             Mode = smStatistical
+            Stroke.Width = 2
             YValues.NiceBounds = True
             YValues.Decimals = -2
             YValues.MajorUnitTickMarkColor = -1
@@ -551,7 +509,7 @@ object Form1: TForm1
         Left = 380
         Top = 0
         Width = 368
-        Height = 448
+        Height = 434
         TabOrder = 1
         InteractionOptions.ShowTooltips = True
         InteractionOptions.AllowKeyboardNavigation = True
@@ -561,6 +519,7 @@ object Form1: TForm1
         Legend.Beside = True
         Legend.Wrap = True
         Title.Text = 'Classic look'
+        Legend.Position = lpTopCenter
         Series = <
           item
             Labels.Font.Height = -12
@@ -594,8 +553,8 @@ object Form1: TForm1
             Pie.Margins.Bottom = 10
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctArea
-            LegendText = 'Target'
+            ChartType = ctBar
+            LegendText = 'North'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -635,7 +594,7 @@ object Form1: TForm1
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
             ChartType = ctBar
-            LegendText = 'North'
+            LegendText = 'South'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -675,9 +634,10 @@ object Form1: TForm1
             Pie.Margins.Bottom = 10
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctBar
-            LegendText = 'South'
+            ChartType = ctLine
+            LegendText = 'Target'
             Mode = smStatistical
+            Stroke.Width = 2
             YValues.NiceBounds = True
             YValues.Decimals = -2
             YValues.MajorUnitTickMarkColor = -1

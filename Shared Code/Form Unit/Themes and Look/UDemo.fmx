@@ -203,57 +203,20 @@ object Form1: TForm1
       TabOrder = 6
       OnChange = SettingChange
     end
-    object FadeRow: TLayout
-      Align = Top
-      Margins.Top = 4.000000000000000000
-      Position.X = 16.000000000000000000
-      Position.Y = 236.000000000000000000
-      Size.Width = 216.000000000000000000
-      Size.Height = 26.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 7
-      object FadeCheck: TCheckBox
-        Align = Left
-        Position.X = 0.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 24.000000000000000000
-        Size.Height = 26.000000000000000000
-        Size.PlatformDefault = False
-        IsChecked = True
-        TabOrder = 0
-        Text = ''
-        OnChange = SettingChange
-      end
-      object FadeLabel: TLabel
-        Align = Client
-        Position.X = 24.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 192.000000000000000000
-        Size.Height = 26.000000000000000000
-        Size.PlatformDefault = False
-        HitTest = True
-        TextSettings.VertAlign = Center
-        StyledSettings = [Family, Size, Style]
-        Text = 'Fade the area'
-        TabOrder = 1
-        WordWrap = False
-        OnClick = CheckLabelClick
-      end
-    end
     object ThemeNote: TLabel
       Align = Top
       Margins.Top = 8.000000000000000000
       Position.X = 16.000000000000000000
-      Position.Y = 270.000000000000000000
+      Position.Y = 240.000000000000000000
       Size.Width = 216.000000000000000000
-      Size.Height = 20.000000000000000000
+      Size.Height = 38.000000000000000000
       Size.PlatformDefault = False
       Tag = 1
       AutoSize = True
       TextSettings.VertAlign = Leading
       StyledSettings = [Family, Size, Style]
       Text = 'The theme choice colors both charts.'
-      TabOrder = 8
+      TabOrder = 7
       WordWrap = True
     end
   end
@@ -276,9 +239,9 @@ object Form1: TForm1
       Padding.Right = 16.000000000000000000
       Padding.Bottom = 16.000000000000000000
       Position.X = 0.000000000000000000
-      Position.Y = 460.000000000000000000
+      Position.Y = 446.000000000000000000
       Size.Width = 748.000000000000000000
-      Size.Height = 132.000000000000000000
+      Size.Height = 146.000000000000000000
       Size.PlatformDefault = False
       Tag = 1
       Stroke.Color = xFFE0E0E0
@@ -305,13 +268,13 @@ object Form1: TForm1
         Position.X = 16.000000000000000000
         Position.Y = 42.000000000000000000
         Size.Width = 716.000000000000000000
-        Size.Height = 74.000000000000000000
+        Size.Height = 88.000000000000000000
         Size.PlatformDefault = False
         TextSettings.Font.Family = 'Consolas'
         TextSettings.Font.Size = 13.000000000000000000
         TextSettings.VertAlign = Leading
         StyledSettings = []
-        Text = 'Chart.Look := lkModern;'#13#10'Chart.ModernAppearance.BarCornerRadius := 4;'#13#10'Chart.ModernAppearance.BarGroupGap := 3;'#13#10'ThemeManager.Theme := ''Fluent Dark'';'
+        Text = 'Chart.Look := lkModern;'#13#10'Chart.ModernAppearance.BarCornerRadius := 4;'#13#10'Chart.ModernAppearance.BarGroupGap := 3;'#13#10'ThemeManager.Theme := ThemeCombo.Text;'
         TabOrder = 1
         WordWrap = False
       end
@@ -321,7 +284,7 @@ object Form1: TForm1
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
       Size.Width = 748.000000000000000000
-      Size.Height = 448.000000000000000000
+      Size.Height = 434.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
       object LeftChart: TTMSFNCChart
@@ -329,7 +292,7 @@ object Form1: TForm1
         Position.X = 0.000000000000000000
         Position.Y = 0.000000000000000000
         Size.Width = 368.000000000000000000
-        Size.Height = 448.000000000000000000
+        Size.Height = 434.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
         Look = lkModern
@@ -341,12 +304,13 @@ object Form1: TForm1
         Legend.Beside = True
         Legend.Wrap = True
         Title.Text = 'Left chart'
+        Legend.Position = lpTopCenter
         Series = <
           item
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctArea
-            LegendText = 'Target'
+            ChartType = ctBar
+            LegendText = 'North'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -357,7 +321,7 @@ object Form1: TForm1
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
             ChartType = ctBar
-            LegendText = 'North'
+            LegendText = 'South'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -368,9 +332,10 @@ object Form1: TForm1
           item
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctBar
-            LegendText = 'South'
+            ChartType = ctLine
+            LegendText = 'Target'
             Mode = smStatistical
+            Stroke.Width = 2
             YValues.NiceBounds = True
             YValues.Decimals = -2
             YValues.MajorUnitTickMarkColor = claNull
@@ -384,7 +349,7 @@ object Form1: TForm1
         Position.X = 380.000000000000000000
         Position.Y = 0.000000000000000000
         Size.Width = 368.000000000000000000
-        Size.Height = 448.000000000000000000
+        Size.Height = 434.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         InteractionOptions.ShowTooltips = True
@@ -395,12 +360,13 @@ object Form1: TForm1
         Legend.Beside = True
         Legend.Wrap = True
         Title.Text = 'Classic look'
+        Legend.Position = lpTopCenter
         Series = <
           item
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctArea
-            LegendText = 'Target'
+            ChartType = ctBar
+            LegendText = 'North'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -411,7 +377,7 @@ object Form1: TForm1
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
             ChartType = ctBar
-            LegendText = 'North'
+            LegendText = 'South'
             Mode = smStatistical
             YValues.NiceBounds = True
             YValues.Decimals = -2
@@ -422,9 +388,10 @@ object Form1: TForm1
           item
             AutoXRange = arCommon
             AutoYRange = arCommonZeroBased
-            ChartType = ctBar
-            LegendText = 'South'
+            ChartType = ctLine
+            LegendText = 'Target'
             Mode = smStatistical
+            Stroke.Width = 2
             YValues.NiceBounds = True
             YValues.Decimals = -2
             YValues.MajorUnitTickMarkColor = claNull

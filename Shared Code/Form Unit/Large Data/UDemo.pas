@@ -80,6 +80,11 @@ implementation
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  {$IFDEF WEBLIB}
+  // a browser takes too long to draw every one of a million points
+  PointsCombo.Items.Delete(2);
+  PointsCombo.ItemIndex := 1;
+  {$ENDIF}
   ApplySettings;
   StartDemo(Self, ThemeCombo);
 end;

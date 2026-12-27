@@ -248,9 +248,9 @@ object Form1: TForm1
       Margins.Right = 0
       Margins.Bottom = 0
       Left = 0
-      Top = 460
+      Top = 446
       Width = 748
-      Height = 132
+      Height = 146
       Padding.Left = 16
       Padding.Top = 16
       Padding.Right = 16
@@ -285,7 +285,7 @@ object Form1: TForm1
         Left = 16
         Top = 42
         Width = 716
-        Height = 74
+        Height = 88
         TabStop = False
         BorderStyle = bsNone
         Font.Charset = DEFAULT_CHARSET
@@ -307,7 +307,7 @@ object Form1: TForm1
       Left = 0
       Top = 0
       Width = 748
-      Height = 448
+      Height = 434
       TabOrder = 0
       BorderStyle = bsNone
       ShowCaption = False
@@ -316,7 +316,7 @@ object Form1: TForm1
         Left = 0
         Top = 0
         Width = 748
-        Height = 218
+        Height = 211
         TabOrder = 0
         Look = lkModern
         InteractionOptions.ShowTooltips = True
@@ -386,9 +386,9 @@ object Form1: TForm1
         Margins.Right = 0
         Margins.Bottom = 0
         Left = 0
-        Top = 230
+        Top = 223
         Width = 748
-        Height = 218
+        Height = 211
         TabOrder = 1
         Look = lkModern
         InteractionOptions.ShowTooltips = True

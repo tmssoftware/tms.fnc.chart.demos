@@ -133,7 +133,6 @@ begin
     Chart.EndUpdate;
   end;
   BreakCheck.Enabled := not log;
-  BreakLabel.Enabled := not log;
 end;
 
 procedure TForm1.SettingChange(Sender: TObject);

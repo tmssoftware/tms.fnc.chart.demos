@@ -86,9 +86,10 @@ const
     (198, 215, 236, 241, 232, 214, 222, 239), (121, 128, 145, 174, 210, 226, 213, 199));
   CChannels: array[0..3] of string = ('Web', 'Shops', 'Direct', 'Other');
   COrders: array[0..3] of Integer = (420, 260, 180, 140);
-  { the point with the note, and its distance above the point }
-  CNotePoint = 4;
-  CNoteOffsetY = -70;
+  { the point with the note, and how far below the point the note is }
+  CNoteSerie = 2;
+  CNotePoint = 3;
+  CNoteOffsetY = 70;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
@@ -108,7 +109,7 @@ begin
     for s := 0 to High(CValues) do
       for I := 0 to High(CMonths) do
         LineChart.Series[s].AddPoint(CValues[s][I], CMonths[I]);
-    note := LineChart.Series[0].Points[CNotePoint].Annotations.Add;
+    note := LineChart.Series[CNoteSerie].Points[CNotePoint].Annotations.Add;
     note.Text := 'New shop';
     note.OffsetY := CNoteOffsetY;
     for I := 0 to High(CChannels) do
@@ -132,7 +133,7 @@ begin
       LineChart.Series[I].Labels.Visible := IsChecked(ValuesCheck);
       LineChart.Series[I].Labels.Overlap := TTMSFNCChartLabelsOverlap(OverlapCombo.ItemIndex);
     end;
-    LineChart.Series[0].Points[CNotePoint].Annotations[0].Visible := IsChecked(NoteCheck);
+    LineChart.Series[CNoteSerie].Points[CNotePoint].Annotations[0].Visible := IsChecked(NoteCheck);
     pie := PieChart.Series[0];
     if PlaceCombo.ItemIndex = 1 then
       pie.Labels.PiePosition := lpOutside

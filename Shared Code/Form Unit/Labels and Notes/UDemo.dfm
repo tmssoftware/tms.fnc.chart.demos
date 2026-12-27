@@ -404,9 +404,9 @@ object Form1: TForm1
       Margins.Right = 0
       Margins.Bottom = 0
       Left = 0
-      Top = 460
+      Top = 446
       Width = 748
-      Height = 132
+      Height = 146
       Padding.Left = 16
       Padding.Top = 16
       Padding.Right = 16
@@ -441,7 +441,7 @@ object Form1: TForm1
         Left = 16
         Top = 42
         Width = 716
-        Height = 74
+        Height = 88
         TabStop = False
         BorderStyle = bsNone
         Font.Charset = DEFAULT_CHARSET
@@ -452,7 +452,7 @@ object Form1: TForm1
         Lines.Strings = (
           'Serie.Labels.Visible := True;'
           'Serie.Labels.Overlap := cloMove;'
-          'Serie.Points[4].Annotations.Add.Text := ''New shop'';'
+          'Serie.Points[3].Annotations.Add.Text := NoteText;'
           'Pie.Labels.PiePosition := lpOutside;')
         ParentFont = False
         ReadOnly = True
@@ -465,7 +465,7 @@ object Form1: TForm1
       Left = 0
       Top = 0
       Width = 748
-      Height = 448
+      Height = 434
       TabOrder = 0
       BorderStyle = bsNone
       ShowCaption = False
@@ -474,7 +474,7 @@ object Form1: TForm1
         Left = 0
         Top = 0
         Width = 430
-        Height = 448
+        Height = 434
         TabOrder = 0
         Look = lkModern
         InteractionOptions.ShowTooltips = True
@@ -626,7 +626,7 @@ object Form1: TForm1
         Left = 442
         Top = 0
         Width = 306
-        Height = 448
+        Height = 434
         TabOrder = 1
         Look = lkModern
         InteractionOptions.ShowTooltips = True

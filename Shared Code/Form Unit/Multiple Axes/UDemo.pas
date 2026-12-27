@@ -79,7 +79,7 @@ const
   CMonths: array[0..11] of string = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov',
     'Dec');
   CRain: array[0..11] of Integer = (68, 55, 60, 48, 57, 70, 76, 78, 66, 72, 80, 74);
-  CTemperature: array[0..11] of Integer = (4, 5, 8, 11, 15, 18, 20, 20, 17, 13, 8, 5);
+  CTemperature: array[0..11] of Integer = (4, 5, 8, 11, 15, 18, 21, 22, 17, 13, 8, 5);
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin

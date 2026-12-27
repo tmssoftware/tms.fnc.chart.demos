@@ -191,9 +191,9 @@ object Form1: TForm1
       Padding.Right = 16.000000000000000000
       Padding.Bottom = 16.000000000000000000
       Position.X = 0.000000000000000000
-      Position.Y = 460.000000000000000000
+      Position.Y = 446.000000000000000000
       Size.Width = 748.000000000000000000
-      Size.Height = 132.000000000000000000
+      Size.Height = 146.000000000000000000
       Size.PlatformDefault = False
       Tag = 1
       Stroke.Color = xFFE0E0E0
@@ -220,7 +220,7 @@ object Form1: TForm1
         Position.X = 16.000000000000000000
         Position.Y = 42.000000000000000000
         Size.Width = 716.000000000000000000
-        Size.Height = 74.000000000000000000
+        Size.Height = 88.000000000000000000
         Size.PlatformDefault = False
         TextSettings.Font.Family = 'Consolas'
         TextSettings.Font.Size = 13.000000000000000000
@@ -236,7 +236,7 @@ object Form1: TForm1
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
       Size.Width = 748.000000000000000000
-      Size.Height = 448.000000000000000000
+      Size.Height = 434.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
       object SourceCard: TRectangle
@@ -248,7 +248,7 @@ object Form1: TForm1
         Position.X = 0.000000000000000000
         Position.Y = 0.000000000000000000
         Size.Width = 292.000000000000000000
-        Size.Height = 448.000000000000000000
+        Size.Height = 434.000000000000000000
         Size.PlatformDefault = False
         Tag = 1
         Stroke.Color = xFFE0E0E0
@@ -275,7 +275,7 @@ object Form1: TForm1
           Position.X = 16.000000000000000000
           Position.Y = 42.000000000000000000
           Size.Width = 0.000000000000000000
-          Size.Height = 390.000000000000000000
+          Size.Height = 376.000000000000000000
           Size.PlatformDefault = False
           Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
           DataDetectorTypes = []
@@ -288,7 +288,7 @@ object Form1: TForm1
         Position.X = 304.000000000000000000
         Position.Y = 0.000000000000000000
         Size.Width = 444.000000000000000000
-        Size.Height = 448.000000000000000000
+        Size.Height = 434.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         Look = lkModern

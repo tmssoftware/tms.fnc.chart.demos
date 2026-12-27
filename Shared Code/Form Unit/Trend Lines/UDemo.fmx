@@ -325,9 +325,9 @@ object Form1: TForm1
       Padding.Right = 16.000000000000000000
       Padding.Bottom = 16.000000000000000000
       Position.X = 0.000000000000000000
-      Position.Y = 460.000000000000000000
+      Position.Y = 446.000000000000000000
       Size.Width = 748.000000000000000000
-      Size.Height = 132.000000000000000000
+      Size.Height = 146.000000000000000000
       Size.PlatformDefault = False
       Tag = 1
       Stroke.Color = xFFE0E0E0
@@ -354,7 +354,7 @@ object Form1: TForm1
         Position.X = 16.000000000000000000
         Position.Y = 42.000000000000000000
         Size.Width = 716.000000000000000000
-        Size.Height = 74.000000000000000000
+        Size.Height = 88.000000000000000000
         Size.PlatformDefault = False
         TextSettings.Font.Family = 'Consolas'
         TextSettings.Font.Size = 13.000000000000000000
@@ -370,7 +370,7 @@ object Form1: TForm1
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
       Size.Width = 748.000000000000000000
-      Size.Height = 448.000000000000000000
+      Size.Height = 434.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
       object OrdersChart: TTMSFNCChart
@@ -378,7 +378,7 @@ object Form1: TForm1
         Position.X = 0.000000000000000000
         Position.Y = 0.000000000000000000
         Size.Width = 430.000000000000000000
-        Size.Height = 448.000000000000000000
+        Size.Height = 434.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
         Look = lkModern
@@ -401,7 +401,7 @@ object Form1: TForm1
             YValues.MajorUnitTickMarkColor = claNull
             YGrid.Visible = True
             Markers.Visible = True
-            XValues.AutoUnits = True
+            XValues.MajorUnit = 10.000000000000000000
             XValues.Decimals = -2
           end>
       end
@@ -411,7 +411,7 @@ object Form1: TForm1
         Position.X = 442.000000000000000000
         Position.Y = 0.000000000000000000
         Size.Width = 306.000000000000000000
-        Size.Height = 448.000000000000000000
+        Size.Height = 434.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         Look = lkModern
