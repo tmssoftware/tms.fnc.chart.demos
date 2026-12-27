@@ -81,10 +81,12 @@ type
     FFollow: Boolean;
     FMoving: Boolean;
     function FaultPart(AMiddle: Integer; ALength: Double): Double;
-    function Noise(AValue: Integer): Double;
+    function Noise(ASeed: Integer): Double;
     procedure AddReading(ATime: TDateTime);
     procedure CheckLimit(var AOver: Boolean; APart: Double; ATime: TDateTime; const AText: string;
       AChart: TTMSFNCChart);
+    procedure RemoveOldAlarms;
+    function LastTime: TDateTime;
     procedure RunFeed(ARun: Boolean);
     procedure ShowTime(AFrom, ATo: TDateTime);
     procedure FollowMachine(AFollow: Boolean);
@@ -107,9 +109,8 @@ const
   CStartInterval = 0.5 / SecsPerDay;
   { the time the charts show while they follow the machine }
   CVisible = 3 / MinsPerDay;
+  { the limits, as the lines in the charts }
   CTooHot = 80;
-  CGoodFrom = 60;
-  CGoodTo = 75;
   CTooMuch = 4.5;
   { an alarm is over below this part of its limit }
   CBackToNormal = 0.95;
@@ -122,9 +123,6 @@ var
   I: Integer;
   first: TDateTime;
 begin
-  TemperatureChart.Series[0].YValues.ReferenceLines.AddBand(CGoodFrom, CGoodTo, 'Good');
-  TemperatureChart.Series[0].YValues.ReferenceLines.AddLine(CTooHot, 'Too hot');
-  VibrationChart.Series[0].YValues.ReferenceLines.AddLine(CTooMuch, 'Too much');
   first := Now - CStartReadings * CStartInterval;
   TemperatureChart.BeginUpdate;
   VibrationChart.BeginUpdate;
@@ -150,12 +148,9 @@ begin
 end;
 
 { a small jump between -1 and 1, the same on every run and every framework }
-function TForm1.Noise(AValue: Integer): Double;
-var
-  x: Double;
+function TForm1.Noise(ASeed: Integer): Double;
 begin
-  x := Abs(Sin(FCount * 12.9898 + AValue) * 43758.5453);
-  Result := 2 * (x - Trunc(x)) - 1;
+  Result := 2 * SampleValue(FCount + ASeed) - 1;
 end;
 
 procedure TForm1.AddReading(ATime: TDateTime);
@@ -163,9 +158,9 @@ var
   temperature, vibration: Double;
 begin
   Inc(FCount);
-  temperature := 67 + 2.5 * Sin(FCount / 61) + 0.6 * Noise(1) + 15 * FaultPart(CFaultAt, 18);
+  temperature := 67 + 2.5 * Sin(FCount / 61) + 0.6 * Noise(0) + 15 * FaultPart(CFaultAt, 18);
   // the press shakes a little before it gets hot
-  vibration := 2.6 + 0.4 * Sin(FCount / 37) + 0.2 * Noise(2) + 2.6 * FaultPart(CFaultAt - 12, 15);
+  vibration := 2.6 + 0.4 * Sin(FCount / 37) + 0.2 * Noise(100000) + 2.6 * FaultPart(CFaultAt - 12, 15);
   TemperatureChart.Series[0].AddXYPoint(ATime, temperature);
   VibrationChart.Series[0].AddXYPoint(ATime, vibration);
   CheckLimit(FTooMuch, vibration / CTooMuch, ATime, 'Vibration high', VibrationChart);
@@ -192,11 +187,28 @@ begin
     AOver := False;
 end;
 
+{ the chart keeps MaxPoints readings: an alarm leaves the list together with its reading }
+procedure TForm1.RemoveOldAlarms;
+begin
+  while (Length(FAlarms) > 0) and (FAlarms[0] < TemperatureChart.Series[0].Points[0].XValue) do
+  begin
+    FAlarms := Copy(FAlarms, 1, Length(FAlarms) - 1);
+    AlarmList.Items.Delete(AlarmList.Items.Count - 1);
+  end;
+end;
+
+{ the time of the last reading; the clock runs on while the machine is paused }
+function TForm1.LastTime: TDateTime;
+begin
+  Result := TemperatureChart.Series[0].Points[TemperatureChart.Series[0].Points.Count - 1].XValue;
+end;
+
 procedure TForm1.FeedTimerTimer(Sender: TObject);
 begin
   AddReading(Now);
+  RemoveOldAlarms;
   if FFollow and not (IsChecked(HoverCheck) and Assigned(ChartLink.PointerChart)) then
-    ShowTime(Now - CVisible, Now);
+    ShowTime(LastTime - CVisible, LastTime);
 end;
 
 procedure TForm1.RunFeed(ARun: Boolean);
@@ -224,6 +236,7 @@ procedure TForm1.KeepComboChange(Sender: TObject);
 begin
   TemperatureChart.Series[0].MaxPoints := StrToInt(KeepCombo.Items[KeepCombo.ItemIndex]);
   VibrationChart.Series[0].MaxPoints := TemperatureChart.Series[0].MaxPoints;
+  RemoveOldAlarms;
 end;
 
 { the time the charts show }
@@ -245,7 +258,10 @@ begin
   FFollow := AFollow;
   LatestButton.Enabled := not AFollow;
   if AFollow then
-    ShowTime(Now - CVisible, Now);
+  begin
+    AlarmList.ItemIndex := -1;
+    ShowTime(LastTime - CVisible, LastTime);
+  end;
 end;
 
 procedure TForm1.LatestButtonClick(Sender: TObject);
@@ -255,7 +271,10 @@ end;
 
 procedure TForm1.ChartRangeChanged(Sender: TObject);
 begin
-  if FFollow and not FMoving then
+  if FMoving then
+    Exit;
+  AlarmList.ItemIndex := -1;
+  if FFollow then
     FollowMachine(False);
 end;
 

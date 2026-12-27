@@ -55,6 +55,7 @@ procedure SetCode(ACode: TDemoCode; const AText: string);
 function IsChecked(ACheck: TCheckBox): Boolean;
 procedure SetChecked(ACheck: TCheckBox; AChecked: Boolean);
 procedure ToggleRowCheck(ALabel: TLabel);
+function SampleValue(AIndex: Integer): Double;
 
 implementation
 
@@ -322,6 +323,15 @@ begin
   if Assigned(ACheck.OnClick) then
     ACheck.OnClick(ACheck);
   {$ENDIF}
+end;
+
+{ a repeatable value between 0 and 1 for the made-up data: the same on every run and every framework }
+function SampleValue(AIndex: Integer): Double;
+var
+  x: Double;
+begin
+  x := Abs(Sin(AIndex * 12.9898) * 43758.5453);
+  Result := x - Trunc(x);
 end;
 
 { the check box in the row of ALabel changes, when it is enabled }

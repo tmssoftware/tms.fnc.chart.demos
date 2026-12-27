@@ -483,6 +483,149 @@ object Form1: TForm1
           YValues.Decimals = -2
           YValues.MajorUnitTickMarkColor = claNull
           YGrid.Visible = True
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Barcelona'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Copenhagen'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Dublin'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Edinburgh'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Florence'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Gothenburg'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Hamburg'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Innsbruck'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Krakow'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Lisbon'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Milan'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
         end>
     end
   end

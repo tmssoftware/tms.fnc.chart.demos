@@ -71,7 +71,6 @@ type
     procedure ThemeComboChange(Sender: TObject);
     procedure CheckLabelClick(Sender: TObject);
   private
-    procedure AddCities;
     procedure FillCities;
     procedure ApplySettings;
   end;
@@ -90,8 +89,6 @@ implementation
 const
   CMonths: array[0..11] of string = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov',
     'Dec');
-  CCities: array[0..11] of string = ('Amsterdam', 'Barcelona', 'Copenhagen', 'Dublin', 'Edinburgh', 'Florence',
-    'Gothenburg', 'Hamburg', 'Innsbruck', 'Krakow', 'Lisbon', 'Milan');
   CPlaces: array[0..3] of TTMSFNCChartLegendPosition = (lpTopCenter, lpCenterRight, lpBottomCenter, lpCenterLeft);
   CTitle = 'Visitors per month';
   CLongTitle = 'Visitors per month of the twelve cities, counted at the entrance of the museums and the parks, ' +
@@ -100,38 +97,12 @@ const
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  AddCities;
   FillCities;
   ApplySettings;
   StartDemo(Self, ThemeCombo);
 end;
 
-{ a line per city, each with the settings of the first one }
-procedure TForm1.AddCities;
-var
-  I: Integer;
-  s: TTMSFNCChartSerie;
-begin
-  Chart.BeginUpdate;
-  try
-    for I := 1 to High(CCities) do
-    begin
-      s := Chart.Series.Add;
-      s.ChartType := ctLine;
-      s.LegendText := CCities[I];
-      s.Mode := smStatistical;
-      s.AutoXRange := arCommon;
-      s.AutoYRange := arCommonZeroBased;
-      s.YValues.NiceBounds := True;
-      s.Stroke.Width := 2;
-      s.XValues.Positions := [];
-      s.YValues.Positions := [];
-    end;
-  finally
-    Chart.EndUpdate;
-  end;
-end;
-
+{ a line per city }
 procedure TForm1.FillCities;
 var
   c, m: Integer;

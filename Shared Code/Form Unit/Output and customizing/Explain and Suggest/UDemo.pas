@@ -22,13 +22,6 @@ uses
   FMX.TMSFNCChart, FMX.TMSFNCAICompanion, FMX.TMSFNCChartAI, UChartDemoChrome;
   {$ENDIF}
 
-  {$IFDEF WEBLIB}
-  SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent,
-  WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart, WEBLib.TMSFNCAICompanion, WEBLib.TMSFNCChartAI,
-  UChartDemoChrome;
-  {$ENDIF}
-
 type
   TForm1 = class(TForm)
     Header: TDemoBox;

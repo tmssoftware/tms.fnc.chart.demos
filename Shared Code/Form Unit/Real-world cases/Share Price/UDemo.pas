@@ -107,15 +107,6 @@ const
   CNews: array[0..3] of TNews = ((Day: 96; Text: 'New factory'), (Day: 238; Text: 'Dividend'),
     (Day: 402; Text: 'Results'), (Day: 478; Text: 'Dividend'));
 
-{ a repeatable value between 0 and 1: the same share on every run and every framework }
-function Wiggle(I: Integer): Double;
-var
-  x: Double;
-begin
-  x := Abs(Sin(I * 12.9898) * 43758.5453);
-  Result := x - Trunc(x);
-end;
-
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   PriceChart.BeginUpdate;
@@ -148,11 +139,11 @@ begin
   for I := 0 to CDays - 1 do
   begin
     open := close;
-    close := open * (1 + (Wiggle(I) - 0.48) * 0.045);
-    top := Max(open, close) * (1 + Wiggle(I + 1000) * 0.012);
-    bottom := Min(open, close) * (1 - Wiggle(I + 2000) * 0.012);
+    close := open * (1 + (SampleValue(I) - 0.48) * 0.045);
+    top := Max(open, close) * (1 + SampleValue(I + 1000) * 0.012);
+    bottom := Min(open, close) * (1 - SampleValue(I + 2000) * 0.012);
     s.AddMultiPoint(open, top, bottom, close, FormatDateTime('d mmm yyyy', day));
-    AddVolume(1.5 + 3 * Wiggle(I + 3000) + 40 * Abs(close / open - 1), FormatDateTime('d mmm yyyy', day),
+    AddVolume(1.5 + 3 * SampleValue(I + 3000) + 40 * Abs(close / open - 1), FormatDateTime('d mmm yyyy', day),
       close >= open);
     day := NextWorkingDay(day);
   end;
@@ -212,10 +203,10 @@ begin
   end;
 end;
 
-{ the last days, up to today }
+{ the last days, up to today; a candle has half a unit on both sides }
 procedure TForm1.ShowDays(ACount: Integer);
 begin
-  ChartLink.SetRange(CDays - ACount, CDays - 1);
+  ChartLink.SetRange(CDays - ACount - 0.5, CDays - 0.5);
 end;
 
 { the price axis fits the days the chart shows }

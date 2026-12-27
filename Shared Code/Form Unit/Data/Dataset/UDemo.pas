@@ -198,6 +198,8 @@ begin
   Chart.DataSource := nil;
   Orders.Filtered := True;
   Chart.Adapter := Adapter;
+  // BindSeries adds to the series of an earlier choice
+  Adapter.Source.Series.Clear;
   Adapter.BindSeries(['Online', 'Store'], '', 'Month');
   Adapter.Active := True;
   Chart.Title.Subtitle := CRegions[0];

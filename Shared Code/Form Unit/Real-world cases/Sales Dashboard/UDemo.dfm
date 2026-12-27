@@ -772,7 +772,7 @@ object Form1: TForm1
             Pie.Margins.Right = 10
             Pie.Margins.Bottom = 10
             AutoXRange = arCommon
-            AutoYRange = arCommonZeroBased
+            AutoYRange = arDisabled
             ChartType = ctBar
             LegendText = 'Products'
             Mode = smStatistical
@@ -784,6 +784,7 @@ object Form1: TForm1
             Labels.Format = '%.0fk'
             Labels.Stroke.Kind = gskNone
             Labels.Fill.Kind = gfkNone
+            MaxY = 260.000000000000000000
           end>
       end
       object WordsCard: TPanel
@@ -1049,6 +1050,10 @@ object Form1: TForm1
             YGrid.Visible = True
             Labels.Format = '%.0f'
             MaxY = 900.000000000000000000
+            YValues.ReferenceLines = <
+              item
+                Value = 700.000000000000000000
+              end>
           end
           item
             Labels.Font.Height = -12

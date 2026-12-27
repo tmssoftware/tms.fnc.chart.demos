@@ -343,7 +343,6 @@ object Form1: TForm1
         Legend.Visible = False
         Link = ChartLink
         InteractionOptions.ModernZoomPan = True
-        InteractionOptions.PanningLimitedToData = True
         SeriesMargins.Right = 24
         YAxis.AutoSize = False
         YAxis.Width = 44.000000000000000000
@@ -362,6 +361,17 @@ object Form1: TForm1
             MaxY = 90.000000000000000000
             Labels.Format = '%.1f'
             XValues.CalendarUnits = True
+            YValues.ReferenceLines = <
+              item
+                Kind = crlkBand
+                Value = 60.000000000000000000
+                EndValue = 75.000000000000000000
+                Text = 'Good'
+              end
+              item
+                Value = 80.000000000000000000
+                Text = 'Too hot'
+              end>
           end>
         OnRangeChanged = ChartRangeChanged
       end
@@ -399,7 +409,6 @@ object Form1: TForm1
         Legend.Visible = False
         Link = ChartLink
         InteractionOptions.ModernZoomPan = True
-        InteractionOptions.PanningLimitedToData = True
         SeriesMargins.Right = 24
         YAxis.AutoSize = False
         YAxis.Width = 44.000000000000000000
@@ -418,6 +427,11 @@ object Form1: TForm1
             MaxY = 6.000000000000000000
             Labels.Format = '%.1f'
             XValues.CalendarUnits = True
+            YValues.ReferenceLines = <
+              item
+                Value = 4.500000000000000000
+                Text = 'Too much'
+              end>
           end>
         OnRangeChanged = ChartRangeChanged
       end

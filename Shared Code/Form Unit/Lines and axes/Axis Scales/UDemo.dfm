@@ -493,7 +493,6 @@ object Form1: TForm1
         Lines.Strings = (
           'Serie.LogarithmicY := True;'
           'Serie.YValues.NiceBounds := True;'
-          'Serie.YValues.Breaks.AddBreak(2500, 4500);'
           'Serie.XValues.CalendarUnits := True;')
         ParentFont = False
         ReadOnly = True

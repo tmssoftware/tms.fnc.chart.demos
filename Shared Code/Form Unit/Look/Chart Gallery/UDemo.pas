@@ -199,15 +199,6 @@ const
     'Dec');
   CDays: array[0..4] of string = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri');
 
-{ a repeatable value between 0 and 1 for sample I: the same sample data on every run and every framework }
-function Wiggle(I: Integer): Double;
-var
-  x: Double;
-begin
-  x := Abs(Sin(I * 12.9898) * 43758.5453);
-  Result := x - Trunc(x);
-end;
-
 procedure TForm1.FormCreate(Sender: TObject);
 var
   I: Integer;
@@ -334,9 +325,9 @@ begin
   for I := 1 to 20 do
   begin
     open := close;
-    close := open + (Wiggle(I) - 0.45) * 3;
-    s.AddMultiPoint(open, Max(open, close) + Wiggle(I + 50) * 1.2, Min(open, close) - Wiggle(I + 90) * 1.2, close,
-      IntToStr(I));
+    close := open + (SampleValue(I) - 0.45) * 3;
+    s.AddMultiPoint(open, Max(open, close) + SampleValue(I + 50) * 1.2,
+      Min(open, close) - SampleValue(I + 90) * 1.2, close, IntToStr(I));
   end;
 end;
 
@@ -402,7 +393,7 @@ begin
       s.AutoYRange := arCommon;
       y := [-1, 0, 3, 6, 10, 13, 15, 15, 12, 8, 4, 1];
       for I := 0 to 11 do
-        s.AddSecondPoint(y[I] + 6 + Wiggle(I) * 2, y[I], CMonths[I]);
+        s.AddSecondPoint(y[I] + 6 + SampleValue(I) * 2, y[I], CMonths[I]);
     end;
     ctBar:
     begin
@@ -433,7 +424,7 @@ begin
     begin
       SetLength(y, 240);
       for I := 0 to High(y) do
-        y[I] := 25 + 15 * (Wiggle(I) + Wiggle(I + 300) + Wiggle(I + 600) + Wiggle(I + 900));
+        y[I] := 25 + 15 * (SampleValue(I) + SampleValue(I + 300) + SampleValue(I + 600) + SampleValue(I + 900));
       AddCategories(AType, 'Orders', y, []);
     end;
     ctMarker:
@@ -443,7 +434,7 @@ begin
       for I := 0 to 29 do
       begin
         hours[I] := IntToStr(I + 1);
-        y[I] := 18 + 4 * Sin(I / 5) + (Wiggle(I) - 0.5) * 4;
+        y[I] := 18 + 4 * Sin(I / 5) + (SampleValue(I) - 0.5) * 4;
       end;
       s := AddCategories(AType, 'Temperature', y, hours);
       s.AutoYRange := arCommon;
@@ -457,8 +448,8 @@ begin
       SetLength(y, 40);
       for I := 0 to 39 do
       begin
-        x[I] := Round(155 + Wiggle(I) * 40);
-        y[I] := Round(0.9 * (x[I] - 100) + (Wiggle(I + 40) - 0.5) * 20);
+        x[I] := Round(155 + SampleValue(I) * 40);
+        y[I] := Round(0.9 * (x[I] - 100) + (SampleValue(I + 40) - 0.5) * 20);
       end;
       AddXY(AType, 'People', x, y).Markers.Visible := True;
     end;
@@ -504,7 +495,7 @@ begin
       for J := 0 to High(CDays) do
       begin
         for I := 0 to 10 do
-          y[I] := Round((40 + 60 * Sin(Pi * I / 10)) * (1 - J * 0.08) + Wiggle(I + J * 11) * 20);
+          y[I] := Round((40 + 60 * Sin(Pi * I / 10)) * (1 - J * 0.08) + SampleValue(I + J * 11) * 20);
         AddCategories(AType, CDays[J], y, hours);
       end;
     end;

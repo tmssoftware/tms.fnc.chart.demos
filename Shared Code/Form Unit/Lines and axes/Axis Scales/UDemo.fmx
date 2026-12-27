@@ -415,7 +415,7 @@ object Form1: TForm1
         TextSettings.Font.Size = 13.000000000000000000
         TextSettings.VertAlign = Leading
         StyledSettings = []
-        Text = 'Serie.LogarithmicY := True;'#13#10'Serie.YValues.NiceBounds := True;'#13#10'Serie.YValues.Breaks.AddBreak(2500, 4500);'#13#10'Serie.XValues.CalendarUnits := True;'
+        Text = 'Serie.LogarithmicY := True;'#13#10'Serie.YValues.NiceBounds := True;'#13#10'Serie.XValues.CalendarUnits := True;'
         TabOrder = 1
         WordWrap = False
       end

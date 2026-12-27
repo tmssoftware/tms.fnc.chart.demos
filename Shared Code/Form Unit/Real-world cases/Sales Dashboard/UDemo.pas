@@ -28,7 +28,7 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent,
-  WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart, WEBLib.TMSFNCChartPDFIO, UChartDemoChrome;
+  WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCChart, UChartDemoChrome;
   {$ENDIF}
 
 type
@@ -118,29 +118,30 @@ const
     'September', 'October', 'November', 'December');
   CChannels: array[0..3] of string = ('Web', 'Shops', 'Direct', 'Other');
   CProducts: array[0..4] of string = ('Rugs', 'Shelves', 'Tables', 'Chairs', 'Desk lamps');
-  { 2026: the revenue (thousands) of the regions, the average order and the share of the orders that came back }
   { the revenue (thousands) of the regions per month }
   CRevenue: array[0..2] of array[0..11] of Integer = (
     (212, 226, 241, 255, 270, 289, 301, 283, 318, 334, 352, 371),
     (168, 172, 181, 178, 192, 204, 212, 199, 221, 229, 240, 246),
     (121, 128, 125, 134, 140, 146, 153, 149, 158, 164, 171, 179));
-  CAverage: array[0..11] of Integer = (108, 112, 111, 115, 114, 117, 116, 119, 118, 121, 122, 123);
-  CReturned: array[0..11] of Double = (3.1, 3.0, 3.2, 2.9, 3.0, 2.8, 3.0, 3.1, 3.0, 3.1, 3.3, 3.4);
+  { 2025 and 2026: the average order and the percentage of the orders that came back }
+  CAverage: array[0..1] of array[0..11] of Integer = (
+    (101, 103, 102, 104, 106, 105, 107, 106, 108, 107, 109, 110),
+    (108, 112, 111, 115, 114, 117, 116, 119, 118, 121, 122, 123));
+  CReturned: array[0..1] of array[0..11] of Double = (
+    (3.6, 3.7, 3.5, 3.6, 3.4, 3.5, 3.3, 3.4, 3.3, 3.2, 3.3, 3.2),
+    (3.1, 3.0, 3.2, 2.9, 3.0, 2.8, 3.0, 3.1, 3.0, 3.1, 3.3, 3.4));
   { the revenue of 2025 and 2026 as a part of the values above }
   CYearShare: array[0..1] of Double = (0.88, 1);
   { the parts of the month, in percent; they move a little from month to month }
   CChannelShare: array[0..3] of Integer = (42, 26, 18, 14);
   CProductShare: array[0..4] of Integer = (10, 13, 18, 23, 25);
   CShareSwing = 3;
-  { the goal of a month, in thousands }
-  CGoal = 700;
   { the space between the figures }
   CFigureSpace = 12;
   CFolder = 'TMS FNC Chart Sales Dashboard demo';
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  RevenueChart.Series[0].YValues.ReferenceLines.AddLine(CGoal);
   {$IFDEF WEBLIB}
   WordsButtons.Visible := False;
   WordsNote.Visible := False;
@@ -182,13 +183,18 @@ end;
 
 function TForm1.Orders(AMonth: Integer): Integer;
 begin
-  Result := Round(TotalRevenue(AMonth) * 1000 / CAverage[AMonth]);
+  Result := Round(TotalRevenue(AMonth) * 1000 / CAverage[YearCombo.ItemIndex][AMonth]);
 end;
 
-{ the part of the month a channel or a product has }
+{ the part of the month a channel or a product has: what one of a pair wins, the other one loses }
 function TForm1.PartOfMonth(AShare, AIndex: Integer): Double;
+var
+  swing: Double;
 begin
-  Result := AShare + CShareSwing * Sin(FMonth + AIndex * 2);
+  swing := CShareSwing * Sin(FMonth + AIndex div 2);
+  if Odd(AIndex) then
+    swing := -swing;
+  Result := AShare + swing;
 end;
 
 { the charts }
@@ -213,8 +219,8 @@ begin
   begin
     RevenueSpark.Series[0].AddPoint(TotalRevenue(m), CMonths[m]);
     OrdersSpark.Series[0].AddPoint(Orders(m), CMonths[m]);
-    AverageSpark.Series[0].AddPoint(CAverage[m], CMonths[m]);
-    ReturnedSpark.Series[0].AddPoint(CReturned[m], CMonths[m]);
+    AverageSpark.Series[0].AddPoint(CAverage[YearCombo.ItemIndex][m], CMonths[m]);
+    ReturnedSpark.Series[0].AddPoint(CReturned[YearCombo.ItemIndex][m], CMonths[m]);
   end;
   ShowMonth(FMonth);
 end;
@@ -230,9 +236,10 @@ end;
 { every part of the window shows the month }
 procedure TForm1.ShowMonth(AMonth: Integer);
 var
-  before: Integer;
+  before, year: Integer;
 begin
   FMonth := AMonth;
+  year := YearCombo.ItemIndex;
   before := AMonth - 1;
   // the first month is compared with itself: no change
   if before < 0 then
@@ -240,8 +247,8 @@ begin
   SetText(RevenueCaption, 'Revenue in ' + CMonths[AMonth]);
   ShowFigure(RevenueValue, RevenueChange, '%.0fk', TotalRevenue(AMonth), TotalRevenue(before), True);
   ShowFigure(OrdersValue, OrdersChange, '%.0n', Orders(AMonth), Orders(before), True);
-  ShowFigure(AverageValue, AverageChange, '%.0f', CAverage[AMonth], CAverage[before], True);
-  ShowFigure(ReturnedValue, ReturnedChange, '%.1f%%', CReturned[AMonth], CReturned[before], False);
+  ShowFigure(AverageValue, AverageChange, '%.0f', CAverage[year][AMonth], CAverage[year][before], True);
+  ShowFigure(ReturnedValue, ReturnedChange, '%.1f%%', CReturned[year][AMonth], CReturned[year][before], False);
   MarkMonth;
   ShowParts;
   SetText(WordsText, CMonths[AMonth] + ' brought in ' + IntToStr(TotalRevenue(AMonth)) + ' thousand with ' +
