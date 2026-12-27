@@ -1,0 +1,800 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Sales Dashboard'
+  ClientHeight = 760
+  ClientWidth = 1200
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1200.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 1000.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object YearCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 896.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 96.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '2025'
+        '2026')
+      ItemIndex = 1
+      TabOrder = 1
+      OnChange = YearComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 864.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 864.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Sales Dashboard'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 864.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'The year of a furniture shop. Click a month and the other charts show that month.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 1168.000000000000000000
+    Size.Height = 672.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object FigureRow: TLayout
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1168.000000000000000000
+      Size.Height = 104.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object RevenueCard: TRectangle
+        Align = Left
+        Margins.Right = 12.000000000000000000
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 16.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 283.000000000000000000
+        Size.Height = 104.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Stroke.Color = xFFE0E0E0
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object RevenueCaption: TLabel
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Revenue'
+          TabOrder = 0
+          WordWrap = False
+        end
+        object RevenueRow: TLayout
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 34.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object RevenueValue: TLabel
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 88.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 18.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family]
+            Text = '727k'
+            TabOrder = 0
+            WordWrap = False
+          end
+          object RevenueChange: TLabel
+            Align = Client
+            Position.X = 88.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 163.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family, Size, Style]
+            Text = ''
+            TabOrder = 1
+            WordWrap = False
+          end
+        end
+        object RevenueSpark: TTMSFNCChart
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Look = lkModern
+          InteractionOptions.ShowTooltips = True
+          YAxis.Line = False
+          Title.Visible = False
+          Legend.Visible = False
+          XAxis.Line = False
+          XAxis.AutoSize = False
+          XAxis.Height = 2.000000000000000000
+          YAxis.AutoSize = False
+          YAxis.Width = 2.000000000000000000
+          Stroke.Kind = gskNone
+          Fill.Kind = gfkNone
+          InteractionOptions.AllowKeyboardNavigation = False
+          Series = <
+            item
+              AutoXRange = arCommon
+              AutoYRange = arEnabled
+              ChartType = ctLine
+              LegendText = 'Revenue'
+              Mode = smStatistical
+              Stroke.Width = 2
+              YValues.NiceBounds = True
+              YValues.Decimals = -2
+              YValues.MajorUnitTickMarkColor = claNull
+              XValues.Positions = []
+              YValues.Positions = []
+              YGrid.Visible = False
+              Smoothing = clsSpline
+            end>
+        end
+      end
+      object OrdersCard: TRectangle
+        Align = Left
+        Margins.Right = 12.000000000000000000
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 16.000000000000000000
+        Position.X = 295.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 283.000000000000000000
+        Size.Height = 104.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Stroke.Color = xFFE0E0E0
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object OrdersCaption: TLabel
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Orders'
+          TabOrder = 0
+          WordWrap = False
+        end
+        object OrdersRow: TLayout
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 34.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object OrdersValue: TLabel
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 88.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 18.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family]
+            Text = '5,914'
+            TabOrder = 0
+            WordWrap = False
+          end
+          object OrdersChange: TLabel
+            Align = Client
+            Position.X = 88.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 163.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family, Size, Style]
+            Text = ''
+            TabOrder = 1
+            WordWrap = False
+          end
+        end
+        object OrdersSpark: TTMSFNCChart
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Look = lkModern
+          InteractionOptions.ShowTooltips = True
+          YAxis.Line = False
+          Title.Visible = False
+          Legend.Visible = False
+          XAxis.Line = False
+          XAxis.AutoSize = False
+          XAxis.Height = 2.000000000000000000
+          YAxis.AutoSize = False
+          YAxis.Width = 2.000000000000000000
+          Stroke.Kind = gskNone
+          Fill.Kind = gfkNone
+          InteractionOptions.AllowKeyboardNavigation = False
+          Series = <
+            item
+              AutoXRange = arCommon
+              AutoYRange = arEnabled
+              ChartType = ctLine
+              LegendText = 'Orders'
+              Mode = smStatistical
+              Stroke.Width = 2
+              YValues.NiceBounds = True
+              YValues.Decimals = -2
+              YValues.MajorUnitTickMarkColor = claNull
+              XValues.Positions = []
+              YValues.Positions = []
+              YGrid.Visible = False
+              Smoothing = clsSpline
+            end>
+        end
+      end
+      object AverageCard: TRectangle
+        Align = Left
+        Margins.Right = 12.000000000000000000
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 16.000000000000000000
+        Position.X = 590.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 283.000000000000000000
+        Size.Height = 104.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Stroke.Color = xFFE0E0E0
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object AverageCaption: TLabel
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Average order'
+          TabOrder = 0
+          WordWrap = False
+        end
+        object AverageRow: TLayout
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 34.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object AverageValue: TLabel
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 88.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 18.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family]
+            Text = '123'
+            TabOrder = 0
+            WordWrap = False
+          end
+          object AverageChange: TLabel
+            Align = Client
+            Position.X = 88.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 163.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family, Size, Style]
+            Text = ''
+            TabOrder = 1
+            WordWrap = False
+          end
+        end
+        object AverageSpark: TTMSFNCChart
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Look = lkModern
+          InteractionOptions.ShowTooltips = True
+          YAxis.Line = False
+          Title.Visible = False
+          Legend.Visible = False
+          XAxis.Line = False
+          XAxis.AutoSize = False
+          XAxis.Height = 2.000000000000000000
+          YAxis.AutoSize = False
+          YAxis.Width = 2.000000000000000000
+          Stroke.Kind = gskNone
+          Fill.Kind = gfkNone
+          InteractionOptions.AllowKeyboardNavigation = False
+          Series = <
+            item
+              AutoXRange = arCommon
+              AutoYRange = arEnabled
+              ChartType = ctLine
+              LegendText = 'Average order'
+              Mode = smStatistical
+              Stroke.Width = 2
+              YValues.NiceBounds = True
+              YValues.Decimals = -2
+              YValues.MajorUnitTickMarkColor = claNull
+              XValues.Positions = []
+              YValues.Positions = []
+              YGrid.Visible = False
+              Smoothing = clsSpline
+            end>
+        end
+      end
+      object ReturnedCard: TRectangle
+        Align = Client
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 16.000000000000000000
+        Position.X = 885.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 283.000000000000000000
+        Size.Height = 104.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Stroke.Color = xFFE0E0E0
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object ReturnedCaption: TLabel
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Returned'
+          TabOrder = 0
+          WordWrap = False
+        end
+        object ReturnedRow: TLayout
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 34.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object ReturnedValue: TLabel
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 88.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 18.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family]
+            Text = '3.1%'
+            TabOrder = 0
+            WordWrap = False
+          end
+          object ReturnedChange: TLabel
+            Align = Client
+            Position.X = 88.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 163.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.VertAlign = Center
+            StyledSettings = [Family, Size, Style]
+            Text = ''
+            TabOrder = 1
+            WordWrap = False
+          end
+        end
+        object ReturnedSpark: TTMSFNCChart
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 251.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Look = lkModern
+          InteractionOptions.ShowTooltips = True
+          YAxis.Line = False
+          Title.Visible = False
+          Legend.Visible = False
+          XAxis.Line = False
+          XAxis.AutoSize = False
+          XAxis.Height = 2.000000000000000000
+          YAxis.AutoSize = False
+          YAxis.Width = 2.000000000000000000
+          Stroke.Kind = gskNone
+          Fill.Kind = gfkNone
+          InteractionOptions.AllowKeyboardNavigation = False
+          Series = <
+            item
+              AutoXRange = arCommon
+              AutoYRange = arEnabled
+              ChartType = ctLine
+              LegendText = 'Returned'
+              Mode = smStatistical
+              Stroke.Width = 2
+              YValues.NiceBounds = True
+              YValues.Decimals = -2
+              YValues.MajorUnitTickMarkColor = claNull
+              XValues.Positions = []
+              YValues.Positions = []
+              YGrid.Visible = False
+              Smoothing = clsSpline
+            end>
+        end
+      end
+    end
+    object BottomRow: TLayout
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 464.000000000000000000
+      Size.Width = 1168.000000000000000000
+      Size.Height = 208.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object ProductChart: TTMSFNCChart
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 208.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Products'
+        Orientation = coHorizontal
+        Legend.Visible = False
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = 'Products'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YValues.Positions = []
+            Labels.Visible = True
+            Labels.Format = '%.0fk'
+            Labels.Stroke.Kind = gskNone
+            Labels.Fill.Kind = gfkNone
+          end>
+      end
+      object WordsCard: TRectangle
+        Align = Client
+        Margins.Left = 16.000000000000000000
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 16.000000000000000000
+        Position.X = 584.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 584.000000000000000000
+        Size.Height = 208.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Stroke.Color = xFFE0E0E0
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object WordsCaption: TLabel
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 552.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family]
+          Text = 'In words'
+          TabOrder = 0
+          WordWrap = False
+        end
+        object WordsButtons: TLayout
+          Align = Bottom
+          Margins.Top = 8.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 130.000000000000000000
+          Size.Width = 552.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          object ExplainButton: TButton
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 140.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Explain the trend'
+            TextSettings.Trimming = None
+            OnClick = ExplainButtonClick
+          end
+          object PDFButton: TButton
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 148.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Text = 'Save as PDF'
+            TextSettings.Trimming = None
+            OnClick = PDFButtonClick
+          end
+        end
+        object WordsNote: TLabel
+          Align = Bottom
+          Margins.Top = 4.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 170.000000000000000000
+          Size.Width = 552.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Worked out on this computer, without an AI service.'
+          TabOrder = 3
+          WordWrap = False
+        end
+        object WordsText: TLabel
+          Align = Client
+          Margins.Top = 8.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 552.000000000000000000
+          Size.Height = 74.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.VertAlign = Leading
+          StyledSettings = [Family, Size, Style]
+          Text = ''
+          TabOrder = 1
+          WordWrap = True
+        end
+      end
+    end
+    object MiddleRow: TLayout
+      Align = Client
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 116.000000000000000000
+      Size.Width = 1168.000000000000000000
+      Size.Height = 336.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ChannelChart: TTMSFNCChart
+        Align = Right
+        Margins.Left = 16.000000000000000000
+        Position.X = 784.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 384.000000000000000000
+        Size.Height = 324.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Channels'
+        Legend.Visible = False
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctPie
+            LegendText = 'Channels'
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+            Labels.Format = '%.0f%%'
+            Legend.Visible = True
+            Legend.Position = lpCenterRight
+            Pie.AutoSize = False
+            Pie.Position = ppCenterLeft
+            Pie.Size = 200.000000000000000000
+            Pie.InnerSize = 128.000000000000000000
+            Pie.Margins.Left = 24
+          end>
+      end
+      object RevenueChart: TTMSFNCChart
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 768.000000000000000000
+        Size.Height = 324.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Revenue per month'
+        Title.Subtitle = 'Thousands, the line is the goal. Click a month.'
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arDisabled
+            ChartType = ctStackedBar
+            LegendText = 'North'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            Labels.Format = '%.0f'
+            MaxY = 900.000000000000000000
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arDisabled
+            ChartType = ctStackedBar
+            LegendText = 'South'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+            Labels.Format = '%.0f'
+            MaxY = 900.000000000000000000
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arDisabled
+            ChartType = ctStackedBar
+            LegendText = 'West'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+            Labels.Format = '%.0f'
+            MaxY = 900.000000000000000000
+          end>
+        OnSerieBarClick = RevenueChartSerieBarClick
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

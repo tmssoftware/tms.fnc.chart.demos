@@ -2,11 +2,11 @@ unit UChartDemoChrome;
 
 { TMS FNC Chart demos - the chrome of a demo page
 
-  Every demo has the same page: a header with the theme choice, a card with the options on the left, the chart, and a
-  card with the code that matters. All but the chart are the framework's own controls (FMX, VCL, WEB). A demo calls
-  StartDemo when its form is created and ApplyThemeChoice when the theme choice changes; the page takes the colors of
-  the theme in effect (TTMSFNCTheme) and follows every change of it. In the form file, Tag = 1 (CTagged) marks a panel as a card and a label as secondary
-  text. On VCL the buttons, check boxes, combo boxes, memos and scroll bars take the dark look of Windows under a dark
+  A feature demo has a header with the theme choice, a card with the options on the left, the chart, and a card with the
+  code that matters; a real-world case has a layout of its own. All but the charts are the framework's own controls (FMX,
+  VCL, WEB). A demo calls StartDemo when its form is created and ApplyThemeChoice when the theme choice changes; the page
+  takes the colors of the theme in effect (TTMSFNCTheme) and follows every change of it. In the form file, Tag = 1
+  (CTagged) marks a panel as a card and a label as secondary text; SetTone gives a label the color of good or bad news. On VCL the buttons, check boxes, combo boxes, memos and scroll bars take the dark look of Windows under a dark
   theme.
 
   A check box sits in a row with a label beside it: a VCL check box draws its own caption in the system color, which
@@ -43,9 +43,14 @@ type
   TDemoCode = TMemo;
   {$ENDIF}
 
+  { the color of a label, kept in its Tag: the text, secondary text, good news or bad news }
+  TDemoTone = (dtText, dtSecondary, dtGood, dtBad);
+
 procedure StartDemo(AForm: TForm; AThemeCombo: TComboBox);
 procedure ApplyThemeChoice(ACombo: TComboBox; AManager: TTMSFNCThemeManager);
 procedure SetText(ALabel: TLabel; const AText: string);
+procedure SetTone(ALabel: TLabel; ATone: TDemoTone);
+function GoodOrBad(AGood: Boolean): TDemoTone;
 procedure SetCode(ACode: TDemoCode; const AText: string);
 function IsChecked(ACheck: TCheckBox): Boolean;
 procedure SetChecked(ACheck: TCheckBox; AChecked: Boolean);
@@ -54,7 +59,7 @@ procedure ToggleRowCheck(ALabel: TLabel);
 implementation
 
 const
-  { the Tag of a card and of a label with secondary text }
+  { the Tag of a card and of a label with secondary text (Ord of dtSecondary) }
   CTagged = 1;
 
 type
@@ -65,6 +70,8 @@ type
     Border: TTMSFNCGraphicsColor;
     Text: TTMSFNCGraphicsColor;
     Secondary: TTMSFNCGraphicsColor;
+    Good: TTMSFNCGraphicsColor;
+    Bad: TTMSFNCGraphicsColor;
     Dark: Boolean;
   end;
 
@@ -90,6 +97,8 @@ begin
     Result.Border := t[ttBorder];
     Result.Text := t[ttText];
     Result.Secondary := t[ttTextSecondary];
+    Result.Good := t[ttSuccess];
+    Result.Bad := t[ttError];
     Result.Dark := t.Mode = tmDark;
   end
   else
@@ -107,6 +116,8 @@ begin
     Result.Text := clWindowText;
     Result.Secondary := clGrayText;
     {$ENDIF}
+    Result.Good := gcGreen;
+    Result.Bad := gcFirebrick;
     Result.Dark := False;
   end;
 end;
@@ -219,9 +230,13 @@ procedure PaintText(ALabel: TLabel; const AColors: TDemoColors);
 var
   c: TTMSFNCGraphicsColor;
 begin
-  c := AColors.Text;
-  if ALabel.Tag = CTagged then
-    c := AColors.Secondary;
+  case TDemoTone(ALabel.Tag) of
+    dtSecondary: c := AColors.Secondary;
+    dtGood: c := AColors.Good;
+    dtBad: c := AColors.Bad;
+  else
+    c := AColors.Text;
+  end;
   {$IFDEF FMX}
   ALabel.StyledSettings := ALabel.StyledSettings - [TStyledSetting.FontColor];
   ALabel.FontColor := c;
@@ -259,6 +274,21 @@ begin
   {$ELSE}
   ALabel.Caption := AText;
   {$ENDIF}
+end;
+
+{ the label in the color of ATone, now and after every change of the theme }
+procedure SetTone(ALabel: TLabel; ATone: TDemoTone);
+begin
+  ALabel.Tag := Ord(ATone);
+  PaintText(ALabel, ThemeColors);
+end;
+
+function GoodOrBad(AGood: Boolean): TDemoTone;
+begin
+  if AGood then
+    Result := dtGood
+  else
+    Result := dtBad;
 end;
 
 procedure SetCode(ACode: TDemoCode; const AText: string);
