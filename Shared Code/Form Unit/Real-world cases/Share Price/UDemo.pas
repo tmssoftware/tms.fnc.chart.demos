@@ -104,6 +104,8 @@ const
   CLineWidth = 2;
   { the price axis starts and ends at a multiple of this }
   CPriceStep = 5;
+  { the logarithmic price axis numbers the tens below 100 }
+  CLogStep = 0.1;
   CNews: array[0..3] of TNews = ((Day: 96; Text: 'New factory'), (Day: 238; Text: 'Dividend'),
     (Day: 402; Text: 'Results'), (Day: 478; Text: 'Dividend'));
 
@@ -255,6 +257,7 @@ begin
       PriceChart.Series[0].Points[CNews[I].Day].Annotations[0].Visible := IsChecked(NotesCheck);
     for I := 0 to PriceChart.Series.Count - 1 do
       PriceChart.Series[I].LogarithmicY := IsChecked(LogCheck);
+    PriceChart.Series[0].YValues.MinorUnit := CLogStep * Ord(IsChecked(LogCheck));
   finally
     PriceChart.EndUpdate;
   end;

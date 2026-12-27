@@ -437,6 +437,7 @@ object Form1: TForm1
           YGrid.Visible = True
           Labels.Format = '%.2f'
           ShowInLegend = False
+          YValues.AutoUnits = False
         end>
       OnRangeChanged = PriceChartRangeChanged
     end
