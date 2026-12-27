@@ -1,0 +1,349 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Linked Charts'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Linked Charts'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Zoom, move or point in one chart and the other follows.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object LinkCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Link'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object LinkedRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object LinkedCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object LinkedLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'The charts are linked'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object ResetButton: TButton
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Show everything'
+      TextSettings.Trimming = None
+      OnClick = ResetButtonClick
+    end
+    object TryCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 126.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Try'
+      TabOrder = 3
+      WordWrap = False
+    end
+    object TryText: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 92.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      AutoSize = True
+      TextSettings.VertAlign = Leading
+      StyledSettings = [Family, Size, Style]
+      Text = 'Point at one chart: both show the values of that day. Turn the wheel over one chart: both zoom to the same days.'
+      TabOrder = 4
+      WordWrap = True
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 146.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 88.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'OrdersChart.Link := ChartLink;'#13#10'ReturnsChart.Link := ChartLink;'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object ChartArea: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 434.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object OrdersChart: TTMSFNCChart
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 748.000000000000000000
+        Size.Height = 211.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Orders'
+        Legend.Visible = False
+        Link = ChartLink
+        InteractionOptions.ModernZoomPan = True
+        InteractionOptions.PanningLimitedToData = True
+        SeriesMargins.Right = 24
+        YAxis.AutoSize = False
+        YAxis.Width = 44.000000000000000000
+        Series = <
+          item
+            AutoXRange = arEnabled
+            AutoYRange = arCommonZeroBased
+            ChartType = ctLine
+            LegendText = 'Orders'
+            Stroke.Width = 2
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            Labels.Format = '%.0f'
+            XValues.CalendarUnits = True
+          end>
+      end
+      object ReturnsChart: TTMSFNCChart
+        Align = Client
+        Margins.Top = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 223.000000000000000000
+        Size.Width = 748.000000000000000000
+        Size.Height = 211.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Returns'
+        Legend.Visible = False
+        Link = ChartLink
+        InteractionOptions.ModernZoomPan = True
+        InteractionOptions.PanningLimitedToData = True
+        SeriesMargins.Right = 24
+        YAxis.AutoSize = False
+        YAxis.Width = 44.000000000000000000
+        Series = <
+          item
+            AutoXRange = arEnabled
+            AutoYRange = arCommonZeroBased
+            ChartType = ctLine
+            LegendText = 'Returns'
+            Stroke.Width = 2
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            Labels.Format = '%.0f'
+            XValues.CalendarUnits = True
+          end>
+      end
+    end
+  end
+  object ChartLink: TTMSFNCChartLink
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

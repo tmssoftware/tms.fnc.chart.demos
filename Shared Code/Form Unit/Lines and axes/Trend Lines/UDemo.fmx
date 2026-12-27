@@ -1,0 +1,444 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Trend Lines'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Trend Lines'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Lines the chart works out from your data.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object OrdersCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Orders per day'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object AverageRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object AverageCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object AverageLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Moving average'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object DaysLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Days'
+      TabOrder = 2
+      WordWrap = False
+    end
+    object DaysCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 100.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '3'
+        '7'
+        '14')
+      ItemIndex = 1
+      TabOrder = 3
+      OnChange = SettingChange
+    end
+    object TrendRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 132.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      object TrendCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object TrendLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Trend line'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object ChannelRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 162.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      object ChannelCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object ChannelLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Trend channel'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object CausesCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 204.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Complaints'
+      TabOrder = 6
+      WordWrap = False
+    end
+    object ParetoRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 232.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      object ParetoCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object ParetoLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Pareto line'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 146.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 88.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'Chart.AddMovingAverage(0, 0, 39, 7);'#13#10'Chart.AddTrendLine(0, 0, 39);'#13#10'Chart.AddTrendChannelBand(0, 0, 39);'#13#10'CausesChart.AddParetoLine(0, 0, 4, False);'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object ChartArea: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 434.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object OrdersChart: TTMSFNCChart
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 430.000000000000000000
+        Size.Height = 434.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Orders per day'
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommon
+            ChartType = ctXYMarker
+            LegendText = 'Orders'
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            Markers.Visible = True
+            XValues.MajorUnit = 10.000000000000000000
+            XValues.Decimals = -2
+          end>
+      end
+      object CausesChart: TTMSFNCChart
+        Align = Client
+        Margins.Left = 12.000000000000000000
+        Position.X = 442.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 306.000000000000000000
+        Size.Height = 434.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Complaints by cause'
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = 'Complaints'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+          end>
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

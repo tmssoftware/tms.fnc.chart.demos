@@ -1,0 +1,389 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Multiple Axes'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Multiple Axes'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Two series with a scale of their own, left and right.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object RainCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Rain'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object RainLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Axis'
+      TabOrder = 1
+      WordWrap = False
+    end
+    object RainCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 70.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Left'
+        'Right')
+      ItemIndex = 0
+      TabOrder = 2
+      OnChange = SettingChange
+    end
+    object TemperatureCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 114.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Temperature'
+      TabOrder = 3
+      WordWrap = False
+    end
+    object TemperatureLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 146.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Axis'
+      TabOrder = 4
+      WordWrap = False
+    end
+    object TemperatureCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 168.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Left'
+        'Right')
+      ItemIndex = 1
+      TabOrder = 5
+      OnChange = SettingChange
+    end
+    object AxesCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 212.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Both'
+      TabOrder = 6
+      WordWrap = False
+    end
+    object TitlesRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 240.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      object TitlesCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object TitlesLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Axis titles'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object CommonRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      object CommonCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object CommonLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'One scale for both'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 146.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 88.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'Rain.YValues.Positions := [ypLeft];'#13#10'Temperature.YValues.Positions := [ypRight];'#13#10'Temperature.YValues.Title.Text := TitleText;'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object Chart: TTMSFNCChart
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 434.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Look = lkModern
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Rain and temperature'
+      YAxis.Positions = [ypLeft, ypRight]
+      Series = <
+        item
+          AutoXRange = arCommon
+          AutoYRange = arEnabledZeroBased
+          ChartType = ctBar
+          LegendText = 'Rain (mm)'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          YGrid.Visible = True
+          Labels.Format = '%.0f mm'
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arEnabledZeroBased
+          ChartType = ctLine
+          LegendText = 'Temperature ('#176'C)'
+          Mode = smStatistical
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          Labels.Format = '%.0f '#176'C'
+          Smoothing = clsMonotone
+          YValues.Positions = [ypRight]
+        end>
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

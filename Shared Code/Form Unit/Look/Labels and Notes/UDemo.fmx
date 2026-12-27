@@ -1,0 +1,486 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Labels and Notes'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Labels and Notes'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Values on points, labels that make room for each other, notes, and labels outside a pie.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object LabelsCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Labels'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object ValuesRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ValuesCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object ValuesLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Show the values'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object OverlapLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'When they overlap'
+      TabOrder = 2
+      WordWrap = False
+    end
+    object OverlapCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 100.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Show all'
+        'Move apart'
+        'Hide')
+      ItemIndex = 1
+      TabOrder = 3
+      OnChange = SettingChange
+    end
+    object NoteCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Note'
+      TabOrder = 4
+      WordWrap = False
+    end
+    object NoteRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 172.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      object NoteCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object NoteLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Show the note'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object PieCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Pie labels'
+      TabOrder = 6
+      WordWrap = False
+    end
+    object PlaceLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 246.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Place'
+      TabOrder = 7
+      WordWrap = False
+    end
+    object PlaceCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 268.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Inside'
+        'Outside')
+      ItemIndex = 1
+      TabOrder = 8
+      OnChange = SettingChange
+    end
+    object PercentRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 300.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      object PercentCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object PercentLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Percentages'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 146.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 88.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'Serie.Labels.Visible := True;'#13#10'Serie.Labels.Overlap := cloMove;'#13#10'Serie.Points[3].Annotations.Add.Text := NoteText;'#13#10'Pie.Labels.PiePosition := lpOutside;'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object ChartArea: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 434.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object LineChart: TTMSFNCChart
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 430.000000000000000000
+        Size.Height = 434.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Values and a note'
+        Title.Subtitle = 'Thousands'
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctLine
+            LegendText = 'North'
+            Mode = smStatistical
+            Stroke.Width = 2
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            Labels.Format = '%.0f'
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctLine
+            LegendText = 'South'
+            Mode = smStatistical
+            Stroke.Width = 2
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+            Labels.Format = '%.0f'
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctLine
+            LegendText = 'West'
+            Mode = smStatistical
+            Stroke.Width = 2
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+            Labels.Format = '%.0f'
+          end>
+      end
+      object PieChart: TTMSFNCChart
+        Align = Client
+        Margins.Left = 12.000000000000000000
+        Position.X = 442.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 306.000000000000000000
+        Size.Height = 434.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Orders per channel'
+        Legend.Visible = False
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctPie
+            LegendText = 'Channels'
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            Labels.Format = '%.0f'
+            Labels.Visible = True
+            Legend.Visible = True
+            Legend.Position = lpBottomCenter
+          end>
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end
