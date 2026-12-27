@@ -1,0 +1,440 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Themes and Look'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Themes and Look'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'The same chart in the modern and the classic look, under any theme.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object LookCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Look of the left chart'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object LookCombo: TComboBox
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Modern'
+        'Classic')
+      ItemIndex = 0
+      TabOrder = 1
+      OnChange = SettingChange
+    end
+    object ModernCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Modern look'
+      TabOrder = 2
+      WordWrap = False
+    end
+    object CornerLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Rounded corners of the bars'
+      TabOrder = 3
+      WordWrap = False
+    end
+    object CornerCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 146.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '0'
+        '4'
+        '10')
+      ItemIndex = 1
+      TabOrder = 4
+      OnChange = SettingChange
+    end
+    object GapLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 182.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Gap between the bars'
+      TabOrder = 5
+      WordWrap = False
+    end
+    object GapCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 204.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '0'
+        '3'
+        '8')
+      ItemIndex = 1
+      TabOrder = 6
+      OnChange = SettingChange
+    end
+    object FadeRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 236.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      object FadeCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object FadeLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Fade the area'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object ThemeNote: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      AutoSize = True
+      TextSettings.VertAlign = Leading
+      StyledSettings = [Family, Size, Style]
+      Text = 'The theme choice colors both charts.'
+      TabOrder = 8
+      WordWrap = True
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 460.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 132.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 74.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'Chart.Look := lkModern;'#13#10'Chart.ModernAppearance.BarCornerRadius := 4;'#13#10'Chart.ModernAppearance.BarGroupGap := 3;'#13#10'ThemeManager.Theme := ''Fluent Dark'';'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object ChartArea: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 448.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object LeftChart: TTMSFNCChart
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 448.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Left chart'
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctArea
+            LegendText = 'Target'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = 'North'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = 'South'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+          end>
+      end
+      object RightChart: TTMSFNCChart
+        Align = Client
+        Margins.Left = 12.000000000000000000
+        Position.X = 380.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 448.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Classic look'
+        Series = <
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctArea
+            LegendText = 'Target'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = 'North'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+          end
+          item
+            AutoXRange = arCommon
+            AutoYRange = arCommonZeroBased
+            ChartType = ctBar
+            LegendText = 'South'
+            Mode = smStatistical
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            XValues.Positions = []
+            YValues.Positions = []
+          end>
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end
