@@ -445,7 +445,6 @@ object Form1: TForm1
         Font.Style = []
         Lines.Strings = (
           'Chart.InteractionOptions.ShowTooltips := True;'
-          'Chart.InteractionOptions.AllowKeyboardNavigation := True;'
           'Chart.Crosshair.Visible := True;'
           'Chart.Crosshair.Modes := [ccmPointBased];'
           'Chart.HighlightPoint(0, 11);')

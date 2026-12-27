@@ -346,7 +346,6 @@ object Form1: TForm1
         Font.Name = 'Consolas'
         Font.Style = []
         Lines.Strings = (
-          '// In OnBeforeDrawSerieBar'
           'ADefaultDraw := False;'
           'AGraphics.DrawLine(PointF(x, bar.Bottom), PointF(x, bar.Top));'
           'AGraphics.DrawEllipse(dot);'

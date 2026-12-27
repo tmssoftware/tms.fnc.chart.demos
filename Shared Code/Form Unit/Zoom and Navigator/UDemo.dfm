@@ -460,7 +460,6 @@ object Form1: TForm1
         Font.Style = []
         Lines.Strings = (
           'Chart.InteractionOptions.ModernZoomPan := True;'
-          'Chart.InteractionOptions.ScaleMode := smHorizontal;'
           'Chart.Link := ChartLink;'
           'Navigator.Link := ChartLink;'
           'ChartLink.SetRange(EncodeDate(2026, 6, 1), EncodeDate(2026, 7, 1));')

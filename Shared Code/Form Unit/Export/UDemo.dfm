@@ -449,7 +449,6 @@ object Form1: TForm1
           'Chart.SaveToImage(FileName, 800, 450, 2);'
           'Chart.SaveToSVG(FileName);'
           'PDFExport.Save(FileName);'
-          'Chart.CopyToClipboard;'
           'TTMSFNCChartExportWindow.Execute(Chart);')
         ParentFont = False
         ReadOnly = True
