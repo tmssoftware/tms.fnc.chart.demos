@@ -89,6 +89,7 @@ type
     function LastTime: TDateTime;
     procedure RunFeed(ARun: Boolean);
     procedure ShowTime(AFrom, ATo: TDateTime);
+    procedure ClearAlarm;
     procedure FollowMachine(AFollow: Boolean);
   end;
 
@@ -252,6 +253,15 @@ begin
   end;
 end;
 
+{ no alarm is marked; on WEB the browser keeps the row the user clicked until the selection is cleared }
+procedure TForm1.ClearAlarm;
+begin
+  AlarmList.ItemIndex := -1;
+  {$IFDEF WEBLIB}
+  AlarmList.ClearSelection;
+  {$ENDIF}
+end;
+
 { the charts show the last minutes and move along with the machine }
 procedure TForm1.FollowMachine(AFollow: Boolean);
 begin
@@ -259,7 +269,7 @@ begin
   LatestButton.Enabled := not AFollow;
   if AFollow then
   begin
-    AlarmList.ItemIndex := -1;
+    ClearAlarm;
     ShowTime(LastTime - CVisible, LastTime);
   end;
 end;
@@ -273,7 +283,7 @@ procedure TForm1.ChartRangeChanged(Sender: TObject);
 begin
   if FMoving then
     Exit;
-  AlarmList.ItemIndex := -1;
+  ClearAlarm;
   if FFollow then
     FollowMachine(False);
 end;

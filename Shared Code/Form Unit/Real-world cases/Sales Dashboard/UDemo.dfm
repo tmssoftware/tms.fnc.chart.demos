@@ -64,13 +64,13 @@ object Form1: TForm1
       Align = alClient
       AlignWithMargins = True
       Margins.Left = 16
-      Margins.Top = 10
+      Margins.Top = 8
       Margins.Right = 16
       Margins.Bottom = 6
       Left = 16
-      Top = 10
+      Top = 8
       Width = 864
-      Height = 56
+      Height = 58
       TabOrder = 2
       BorderStyle = bsNone
       ShowCaption = False
@@ -79,7 +79,7 @@ object Form1: TForm1
         Left = 0
         Top = 0
         Width = 864
-        Height = 34
+        Height = 37
         Caption = 'Sales Dashboard'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -93,7 +93,7 @@ object Form1: TForm1
       object DescriptionLabel: TLabel
         Align = alTop
         Left = 0
-        Top = 34
+        Top = 37
         Width = 864
         Height = 20
         Tag = 1
