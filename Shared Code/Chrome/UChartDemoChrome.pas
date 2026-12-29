@@ -123,6 +123,31 @@ begin
   end;
 end;
 
+{$IFDEF FMX}
+{ a theme of the Glass family shows its glass in the window, as the FNC demos do (the theme's backdrop, wbdAuto). FMX
+  only: there the standard controls draw on glass; a standard VCL control cannot draw on a glass window, so the VCL
+  window stays solid in the theme's colors }
+function GlassWindow: Boolean;
+begin
+  Result := SameText(TTMSFNCTheme.ThemeFamily(TTMSFNCTheme.Current), 'Glass');
+end;
+
+{ the window of AForm with the glass of a Glass theme (GlassWindow), as it is under the other themes }
+procedure PaintWindow(AForm: TForm);
+var
+  I: Integer;
+begin
+  for I := 0 to AForm.ComponentCount - 1 do
+    if AForm.Components[I] is TTMSFNCThemeManager then
+    begin
+      if GlassWindow then
+        TTMSFNCThemeManager(AForm.Components[I]).WindowBackdrop := wbdAuto
+      else
+        TTMSFNCThemeManager(AForm.Components[I]).WindowBackdrop := wbdNone;
+    end;
+end;
+{$ENDIF}
+
 {$IFNDEF FMX}
 { the native controls of AParent and below: the scroll boxes, memos and list boxes in the surface color; on VCL the
   dark look of Windows on buttons, check boxes, combo boxes, memos, list boxes and scroll bars under a dark theme
@@ -186,6 +211,9 @@ end;
 procedure PaintForm(AForm: TForm; const AColors: TDemoColors);
 begin
   {$IFDEF FMX}
+  // a glass window: the theme manager fills the form with the glass
+  if GlassWindow then
+    Exit;
   if AColors.Window = gcNull then
     AForm.Fill.Kind := TBrushKind.None
   else
@@ -456,6 +484,9 @@ begin
   if csDestroying in ComponentState then
     Exit;
   ThemeCombo.ItemIndex := ThemeCombo.Items.IndexOf(TTMSFNCTheme.Current);
+  {$IFDEF FMX}
+  PaintWindow(Owner as TForm);
+  {$ENDIF}
   PaintDemo(Owner as TForm);
 end;
 
