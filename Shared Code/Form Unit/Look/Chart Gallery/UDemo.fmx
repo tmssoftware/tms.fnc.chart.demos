@@ -1,0 +1,222 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Chart Gallery'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Chart Gallery'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'All 25 chart types. Pick one from the list.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object TypeCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Chart type'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object TypeList: TListBox
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 390.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = TypeListChange
+    end
+    object NoteLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 128.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      AutoSize = True
+      TextSettings.VertAlign = Leading
+      StyledSettings = [Family, Size, Style]
+      Text = 'When to use it'
+      TabOrder = 2
+      WordWrap = True
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 146.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 88.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'Serie.ChartType := ctLine;'#13#10'Chart.ApplyModernLayout;'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object Chart: TTMSFNCChart
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 434.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Look = lkModern
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Legend.Interactive = True
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

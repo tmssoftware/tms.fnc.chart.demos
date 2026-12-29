@@ -1,0 +1,421 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Export'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Export'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Save the chart as PNG, SVG or PDF, or copy it.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object PictureCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Picture'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object SizeLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Size'
+      TabOrder = 1
+      WordWrap = False
+    end
+    object SizeCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 70.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '800 x 450'
+        '1200 x 675'
+        '1600 x 900')
+      ItemIndex = 0
+      TabOrder = 2
+      OnChange = SettingChange
+    end
+    object SharpnessLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Sharpness'
+      TabOrder = 3
+      WordWrap = False
+    end
+    object SharpnessCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 128.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '1 x'
+        '2 x'
+        '3 x')
+      ItemIndex = 1
+      TabOrder = 4
+      OnChange = SettingChange
+    end
+    object ColorsLabel: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 164.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family, Size, Style]
+      Text = 'Colors'
+      TabOrder = 5
+      WordWrap = False
+    end
+    object ColorsCombo: TComboBox
+      Align = Top
+      Margins.Top = 2.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'As on screen'
+        'Light'
+        'Dark')
+      ItemIndex = 0
+      TabOrder = 6
+      OnChange = SettingChange
+    end
+    object SaveButtons: TLayout
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 222.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      object PNGButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 66.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'PNG'
+        TextSettings.Trimming = None
+        OnClick = PNGButtonClick
+      end
+      object SVGButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 74.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 66.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'SVG'
+        TextSettings.Trimming = None
+        OnClick = SVGButtonClick
+      end
+      object PDFButton: TButton
+        Align = Client
+        Position.X = 148.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 68.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'PDF'
+        TextSettings.Trimming = None
+        OnClick = PDFButtonClick
+      end
+    end
+    object CopyButton: TButton
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 262.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'Copy to the clipboard'
+      TextSettings.Trimming = None
+      OnClick = CopyButtonClick
+    end
+    object ResultNote: TLabel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 302.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 74.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      AutoSize = True
+      TextSettings.VertAlign = Leading
+      StyledSettings = [Family, Size, Style]
+      Text = ''
+      TabOrder = 9
+      WordWrap = True
+    end
+    object WindowCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 392.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Ready made'
+      TabOrder = 10
+      WordWrap = False
+    end
+    object WindowButton: TButton
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 424.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      Text = 'Export window...'
+      TextSettings.Trimming = None
+      OnClick = WindowButtonClick
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 146.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 88.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'Chart.SaveToImage(FileName, 800, 450, 2);'#13#10'Chart.SaveToSVG(FileName);'#13#10'PDF.Chart := Chart; PDF.Save(FileName);'#13#10'TTMSFNCChartExportWindow.Execute(Chart);'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object Chart: TTMSFNCChart
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 434.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Look = lkModern
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Revenue per month'
+      Title.Subtitle = 'Thousands'
+      Series = <
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctBar
+          LegendText = 'North'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          YGrid.Visible = True
+          Labels.Format = '%.0f'
+        end
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctBar
+          LegendText = 'South'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          XValues.Positions = []
+          YValues.Positions = []
+          Labels.Format = '%.0f'
+        end>
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

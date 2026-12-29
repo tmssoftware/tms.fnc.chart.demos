@@ -1,0 +1,466 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Axis Scales'
+  ClientHeight = 680
+  ClientWidth = 1040
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1040.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 840.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 808.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Axis Scales'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 808.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Linear, logarithmic, upside down or broken, with steps you can read.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Options: TRectangle
+    Align = Left
+    Margins.Left = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Padding.Left = 16.000000000000000000
+    Padding.Top = 16.000000000000000000
+    Padding.Right = 16.000000000000000000
+    Padding.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 248.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Color = xFFE0E0E0
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object ScaleCaption: TLabel
+      Align = Top
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Vertical axis'
+      TabOrder = 0
+      WordWrap = False
+    end
+    object ScaleCombo: TComboBox
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Linear'
+        'Logarithmic')
+      ItemIndex = 1
+      TabOrder = 1
+      OnChange = SettingChange
+    end
+    object ReversedRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object ReversedCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object ReversedLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Upside down'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object BreakRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      object BreakCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object BreakLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Leave out 2,500 to 4,500'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object StepsCaption: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 152.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      StyledSettings = [Family]
+      Text = 'Steps'
+      TabOrder = 4
+      WordWrap = False
+    end
+    object RoundRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 180.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      object RoundCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object RoundLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Round values'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object TicksRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 210.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      object TicksCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object TicksLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Small ticks between'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object CompactRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 240.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      object CompactCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object CompactLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Short numbers (10k)'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+    object CalendarRow: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 216.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      object CalendarCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        Text = ''
+        OnChange = SettingChange
+      end
+      object CalendarLabel: TLabel
+        Align = Client
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Months on the date axis'
+        TabOrder = 1
+        WordWrap = False
+        OnClick = CheckLabelClick
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 276.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 748.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object CodeCard: TRectangle
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 146.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'The code'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object CodeText: TLabel
+        Align = Client
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 716.000000000000000000
+        Size.Height = 88.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        StyledSettings = []
+        Text = 'Serie.LogarithmicY := True;'#13#10'Serie.YValues.NiceBounds := True;'#13#10'Serie.XValues.CalendarUnits := True;'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+    object Chart: TTMSFNCChart
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 434.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Look = lkModern
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Growth in a year'
+      Title.Subtitle = 'Users per month'
+      Legend.Visible = False
+      SeriesMargins.Right = 24
+      Series = <
+        item
+          AutoXRange = arEnabled
+          AutoYRange = arCommonZeroBased
+          ChartType = ctLine
+          LegendText = 'Users'
+          Stroke.Width = 2
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          YGrid.Visible = True
+          Markers.Visible = True
+          Labels.Format = '%.0n'
+          YValues.MajorUnitFormat = '%.0n'
+          XValues.CalendarUnits = True
+          XValues.MajorUnitFormat = 'd mmm'
+          XValues.MajorUnitFormatType = vftDateTime
+        end>
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

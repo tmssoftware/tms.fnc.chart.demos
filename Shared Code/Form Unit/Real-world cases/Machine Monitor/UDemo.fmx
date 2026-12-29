@@ -1,0 +1,450 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Machine Monitor'
+  ClientHeight = 760
+  ClientWidth = 1200
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1200.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 1000.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 968.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 968.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Machine Monitor'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 968.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'A press that reports twice a second. Both charts, their pointer and the half hour below stay together.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 1168.000000000000000000
+    Size.Height = 672.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object MachineCard: TRectangle
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Position.X = 872.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 672.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Color = xFFE0E0E0
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object MachineRow: TLayout
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object StateLabel: TLabel
+          Align = Right
+          Position.X = 184.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Running'
+          TabOrder = 1
+          WordWrap = False
+        end
+        object MachineCaption: TLabel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 184.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family]
+          Text = 'Press 4'
+          TabOrder = 0
+          WordWrap = False
+        end
+      end
+      object FeedRow: TLayout
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        object StartButton: TButton
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 82.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Start'
+          TextSettings.Trimming = None
+          OnClick = StartButtonClick
+        end
+        object PauseButton: TButton
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Position.X = 90.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 82.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Pause'
+          TextSettings.Trimming = None
+          OnClick = PauseButtonClick
+        end
+        object LatestButton: TButton
+          Align = Client
+          Position.X = 180.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 84.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Latest'
+          TextSettings.Trimming = None
+          OnClick = LatestButtonClick
+        end
+      end
+      object KeepLabel: TLabel
+        Align = Top
+        Margins.Top = 12.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 92.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Readings kept'
+        TabOrder = 2
+        WordWrap = False
+      end
+      object KeepCombo: TComboBox
+        Align = Top
+        Margins.Top = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 114.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Items.Strings = (
+          '2000'
+          '4000'
+          '8000')
+        ItemIndex = 1
+        TabOrder = 3
+        OnChange = KeepComboChange
+      end
+      object HoverRow: TLayout
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 150.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        object HoverCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 24.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          IsChecked = True
+          TabOrder = 0
+          Text = ''
+          OnChange = SettingChange
+        end
+        object HoverLabel: TLabel
+          Align = Client
+          Position.X = 24.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Wait while the pointer is on it'
+          TabOrder = 1
+          WordWrap = False
+          OnClick = CheckLabelClick
+        end
+      end
+      object AlarmCaption: TLabel
+        Align = Top
+        Margins.Top = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 192.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Alarms'
+        TabOrder = 5
+        WordWrap = False
+      end
+      object AlarmNote: TLabel
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Click one to go there.'
+        TabOrder = 6
+        WordWrap = False
+      end
+      object ExportButton: TButton
+        Align = Bottom
+        Margins.Top = 8.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 624.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Text = 'Export the chart...'
+        TextSettings.Trimming = None
+        OnClick = ExportButtonClick
+      end
+      object AlarmList: TListBox
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 244.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 372.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        OnChange = AlarmListClick
+      end
+    end
+    object Charts: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 856.000000000000000000
+      Size.Height = 672.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object TemperatureChart: TTMSFNCChart
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 856.000000000000000000
+        Size.Height = 280.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Temperature'
+        Title.Subtitle = 'Degrees Celsius'
+        Legend.Visible = False
+        Link = ChartLink
+        InteractionOptions.ModernZoomPan = True
+        SeriesMargins.Right = 24
+        YAxis.AutoSize = False
+        YAxis.Width = 44.000000000000000000
+        Series = <
+          item
+            AutoXRange = arEnabled
+            ChartType = ctLine
+            LegendText = 'Temperature'
+            Stroke.Width = 2
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            AutoYRange = arDisabled
+            MinY = 50.000000000000000000
+            MaxY = 90.000000000000000000
+            Labels.Format = '%.1f'
+            XValues.CalendarUnits = True
+            YValues.ReferenceLines = <
+              item
+                Kind = crlkBand
+                Value = 60.000000000000000000
+                EndValue = 75.000000000000000000
+                Text = 'Good'
+              end
+              item
+                Value = 80.000000000000000000
+                Text = 'Too hot'
+              end>
+          end>
+        OnRangeChanged = ChartRangeChanged
+      end
+      object Navigator: TTMSFNCChartRangeNavigator
+        Align = Bottom
+        Margins.Top = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 552.000000000000000000
+        Size.Width = 856.000000000000000000
+        Size.Height = 120.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Link = ChartLink
+        Look = lkModern
+      end
+      object VibrationChart: TTMSFNCChart
+        Align = Client
+        Margins.Top = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 292.000000000000000000
+        Size.Width = 856.000000000000000000
+        Size.Height = 248.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+        InteractionOptions.ShowTooltips = True
+        InteractionOptions.AllowKeyboardNavigation = True
+        Title.TextHorizontalAlignment = gtaLeading
+        Title.Line = False
+        YAxis.Line = False
+        Legend.Beside = True
+        Legend.Wrap = True
+        Title.Text = 'Vibration'
+        Title.Subtitle = 'Millimeters per second'
+        Legend.Visible = False
+        Link = ChartLink
+        InteractionOptions.ModernZoomPan = True
+        SeriesMargins.Right = 24
+        YAxis.AutoSize = False
+        YAxis.Width = 44.000000000000000000
+        Series = <
+          item
+            AutoXRange = arEnabled
+            ChartType = ctLine
+            LegendText = 'Vibration'
+            Stroke.Width = 2
+            YValues.NiceBounds = True
+            YValues.Decimals = -2
+            YValues.MajorUnitTickMarkColor = claNull
+            YGrid.Visible = True
+            AutoYRange = arDisabled
+            MinY = 0.000000000000000000
+            MaxY = 6.000000000000000000
+            Labels.Format = '%.1f'
+            XValues.CalendarUnits = True
+            YValues.ReferenceLines = <
+              item
+                Value = 4.500000000000000000
+                Text = 'Too much'
+              end>
+          end>
+        OnRangeChanged = ChartRangeChanged
+      end
+    end
+  end
+  object ChartLink: TTMSFNCChartLink
+  end
+  object FeedTimer: TTimer
+    Enabled = False
+    Interval = 500
+    OnTimer = FeedTimerTimer
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end

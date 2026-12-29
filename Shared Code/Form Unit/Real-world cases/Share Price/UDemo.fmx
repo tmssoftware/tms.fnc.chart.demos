@@ -1,0 +1,438 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Chart - Share Price'
+  ClientHeight = 760
+  ClientWidth = 1200
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1200.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ThemeCombo: TComboBox
+      Align = Right
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 1000.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 184.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Fluent Light'
+        'Fluent Dark')
+      ItemIndex = 0
+      TabOrder = 0
+      OnChange = ThemeComboChange
+    end
+    object HeaderText: TLayout
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 968.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object TitleLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 968.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family]
+        Text = 'Share Price'
+        TabOrder = 0
+        WordWrap = False
+      end
+      object DescriptionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 968.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TextSettings.VertAlign = Center
+        StyledSettings = [Family, Size, Style]
+        Text = 'Candles, two averages and the volume of a made-up share, in one linked view.'
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object Content: TLayout
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 1168.000000000000000000
+    Size.Height = 672.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object ToolRow: TLayout
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1168.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object MonthButton: TButton
+        Align = Left
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 21
+        TabOrder = 0
+        Text = 'Month'
+        TextSettings.Trimming = None
+        OnClick = RangeButtonClick
+      end
+      object QuarterButton: TButton
+        Align = Left
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 80.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 80.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 63
+        TabOrder = 1
+        Text = 'Quarter'
+        TextSettings.Trimming = None
+        OnClick = RangeButtonClick
+      end
+      object HalfYearButton: TButton
+        Align = Left
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 168.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 88.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 130
+        TabOrder = 2
+        Text = 'Half year'
+        TextSettings.Trimming = None
+        OnClick = RangeButtonClick
+      end
+      object YearButton: TButton
+        Align = Left
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 264.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 260
+        TabOrder = 3
+        Text = 'Year'
+        TextSettings.Trimming = None
+        OnClick = RangeButtonClick
+      end
+      object AllButton: TButton
+        Align = Left
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 336.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 520
+        TabOrder = 4
+        Text = 'All'
+        TextSettings.Trimming = None
+        OnClick = RangeButtonClick
+      end
+      object ShortRow: TLayout
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 7.000000000000000000
+        Margins.Bottom = 7.000000000000000000
+        Position.X = 408.000000000000000000
+        Position.Y = 7.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        object ShortCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 24.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          IsChecked = True
+          TabOrder = 0
+          Text = ''
+          OnChange = SettingChange
+        end
+        object ShortLabel: TLabel
+          Align = Client
+          Position.X = 24.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 136.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Average of 20 days'
+          TabOrder = 1
+          WordWrap = False
+          OnClick = CheckLabelClick
+        end
+      end
+      object LongRow: TLayout
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 7.000000000000000000
+        Margins.Bottom = 7.000000000000000000
+        Position.X = 576.000000000000000000
+        Position.Y = 7.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        object LongCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 24.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          IsChecked = True
+          TabOrder = 0
+          Text = ''
+          OnChange = SettingChange
+        end
+        object LongLabel: TLabel
+          Align = Client
+          Position.X = 24.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 136.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Average of 50 days'
+          TabOrder = 1
+          WordWrap = False
+          OnClick = CheckLabelClick
+        end
+      end
+      object NotesRow: TLayout
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 7.000000000000000000
+        Margins.Bottom = 7.000000000000000000
+        Position.X = 744.000000000000000000
+        Position.Y = 7.000000000000000000
+        Size.Width = 84.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        object NotesCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 24.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          IsChecked = True
+          TabOrder = 0
+          Text = ''
+          OnChange = SettingChange
+        end
+        object NotesLabel: TLabel
+          Align = Client
+          Position.X = 24.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 60.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Notes'
+          TabOrder = 1
+          WordWrap = False
+          OnClick = CheckLabelClick
+        end
+      end
+      object LogRow: TLayout
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 7.000000000000000000
+        Margins.Bottom = 7.000000000000000000
+        Position.X = 836.000000000000000000
+        Position.Y = 7.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        object LogCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 24.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = ''
+          OnChange = SettingChange
+        end
+        object LogLabel: TLabel
+          Align = Client
+          Position.X = 24.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 96.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.VertAlign = Center
+          StyledSettings = [Family, Size, Style]
+          Text = 'Logarithmic'
+          TabOrder = 1
+          WordWrap = False
+          OnClick = CheckLabelClick
+        end
+      end
+    end
+    object PriceChart: TTMSFNCChart
+      Align = Client
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 1168.000000000000000000
+      Size.Height = 364.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Price'
+      Title.Subtitle = 'Euro, per day'
+      YAxis.AutoSize = False
+      YAxis.Width = 48.000000000000000000
+      Link = ChartLink
+      InteractionOptions.ModernZoomPan = True
+      InteractionOptions.PanningLimitedToData = True
+      SeriesMargins.Right = 24
+      Series = <
+        item
+          AutoXRange = arCommon
+          AutoYRange = arDisabled
+          ChartType = ctCandleStick
+          LegendText = 'Share'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          YGrid.Visible = True
+          Labels.Format = '%.2f'
+          ShowInLegend = False
+          YValues.AutoUnits = False
+        end>
+      OnRangeChanged = PriceChartRangeChanged
+    end
+    object Navigator: TTMSFNCChartRangeNavigator
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 568.000000000000000000
+      Size.Width = 1168.000000000000000000
+      Size.Height = 104.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Link = ChartLink
+      Look = lkModern
+    end
+    object VolumeChart: TTMSFNCChart
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 424.000000000000000000
+      Size.Width = 1168.000000000000000000
+      Size.Height = 132.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Look = lkModern
+      InteractionOptions.ShowTooltips = True
+      InteractionOptions.AllowKeyboardNavigation = True
+      Title.TextHorizontalAlignment = gtaLeading
+      Title.Line = False
+      YAxis.Line = False
+      Legend.Beside = True
+      Legend.Wrap = True
+      Title.Text = 'Volume'
+      Legend.Visible = False
+      XAxis.AutoSize = False
+      XAxis.Height = 12.000000000000000000
+      YAxis.AutoSize = False
+      YAxis.Width = 48.000000000000000000
+      Link = ChartLink
+      InteractionOptions.ModernZoomPan = True
+      InteractionOptions.PanningLimitedToData = True
+      SeriesMargins.Right = 24
+      Series = <
+        item
+          AutoXRange = arCommon
+          AutoYRange = arCommonZeroBased
+          ChartType = ctBar
+          LegendText = 'Volume'
+          Mode = smStatistical
+          YValues.NiceBounds = True
+          YValues.Decimals = -2
+          YValues.MajorUnitTickMarkColor = claNull
+          YGrid.Visible = True
+          Labels.Format = '%.1fM'
+          XValues.Positions = []
+        end>
+    end
+  end
+  object ChartLink: TTMSFNCChartLink
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+end
